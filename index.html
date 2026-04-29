@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAPOPORT MAGNETICS - STRATEGIC ASSET REPOSITORY</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        :root {
+            --color-bg: #050505;
+            --color-primary: #00f2ff;
+            --color-secondary: #ff9d00;
+            --color-accent: #ff003c;
+            --color-text: #e0e0e0;
+            --font-mono: 'Courier New', Courier, monospace;
+            --hud-border: 1px solid rgba(0, 242, 255, 0.3);
+            --hud-glow: 0 0 10px rgba(0, 242, 255, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-mono);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* Tactical Grid Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            padding: 20px 40px;
+            border-bottom: var(--hud-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+
+        .header-title h1 {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            color: var(--color-primary);
+            text-shadow: var(--hud-glow);
+        }
+
+        .header-meta {
+            font-size: 0.8rem;
+            text-align: right;
+            color: var(--color-secondary);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            padding: 20px;
+            gap: 20px;
+            z-index: 5;
+        }
+
+        #patent-list {
+            width: 350px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-right: 10px;
+        }
+
+        /* Scrollbar styling */
+        #patent-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        #patent-list::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        #patent-list::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+        }
+
+        .patent-item {
+            background: rgba(0, 242, 255, 0.03);
+            border: 1px solid rgba(0, 242, 255, 0.1);
+            padding: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .patent-item:hover {
+            background: rgba(0, 242, 255, 0.1);
+            border-color: var(--color-primary);
+            box-shadow: var(--hud-glow);
+            transform: translateX(5px);
+        }
+
+        .patent-item h2 {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--color-text);
+            transition: color 0.3s;
+        }
+
+        .patent-item:hover h2 {
+            color: var(--color-primary);
+            text-shadow: 0 0 8px var(--color-primary);
+        }
+
+        .patent-item p {
+            font-size: 0.7rem;
+            line-height: 1.4;
+            color: #888;
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s, margin 0.3s;
+        }
+
+        .patent-item:hover p {
+            height: auto;
+            margin-top: 10px;
+            color: #ccc;
+        }
+
+        #viewer-container {
+            flex: 1;
+            border: var(--hud-border);
+            background: rgba(0, 0, 0, 0.5);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #document-viewer {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white; /* Patents are usually white paper style */
+        }
+
+        .viewer-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .viewer-placeholder h3 {
+            font-size: 1.5rem;
+            color: rgba(0, 242, 255, 0.2);
+            letter-spacing: 10px;
+        }
+
+        /* Hovering CTA */
+        #cta-warning {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 300px;
+            background: rgba(255, 0, 60, 0.1);
+            border-left: 4px solid var(--color-accent);
+            padding: 15px;
+            font-size: 0.75rem;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            animation: pulse-danger 4s infinite;
+        }
+
+        @keyframes pulse-danger {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 0, 60, 0.1); }
+            50% { box-shadow: 0 0 25px rgba(255, 0, 60, 0.3); }
+        }
+
+        #cta-warning strong {
+            color: var(--color-accent);
+            display: block;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+        }
+
+        .hud-btn {
+            background: rgba(0, 242, 255, 0.1);
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+            padding: 5px 15px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .hud-btn:hover {
+            background: var(--color-primary);
+            color: var(--color-bg);
+            box-shadow: var(--hud-glow);
+        }
+
+        /* Scanline effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.1) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 200;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #document-viewer, #document-viewer * { visibility: visible; }
+            #document-viewer { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="grid-overlay"></div>
+    <div class="scanlines"></div>
+
+    <header>
+        <div class="header-title">
+            <h1>RAPOPORT MAGNETICS // PATENT REPOSITORY</h1>
+        </div>
+        <div class="header-meta">
+            INVENTOR: MICHAEL RAPOPORT<br>
+            DATE: 04-25-2026 // CLASSIFIED: LEVEL 5
+        </div>
+    </header>
+
+    <main>
+        <div id="patent-list">
+            <!-- Patent items will be injected here -->
+        </div>
+
+        <div id="viewer-container">
+            <div class="controls">
+                <button class="hud-btn" onclick="printDoc()">PRINT_ASSET</button>
+                <button class="hud-btn" onclick="closeDoc()">CLOSE_FILE</button>
+            </div>
+            <div class="viewer-placeholder" id="placeholder">
+                <h3>SELECT ASSET TO VIEW</h3>
+            </div>
+            <iframe id="document-viewer" style="display:none;"></iframe>
+        </div>
+    </main>
+
+    <div id="cta-warning">
+        <strong>CRITICAL NOTICE</strong>
+        In the event of my sudden disappearance or death: ensure these magnetic architectures are disseminated globally. Do not allow this technological paradigm to be suppressed. The future of energy and propulsion belongs to the collective.
+    </div>
+
+    <script>
+        const patents = [
+            {
+                title: "3D Curvilinear Anisotropy Rotor",
+                file: "US Patent Application - 3D Curvilinear Anisotropy Rotor.html",
+                desc: "An ironless machine rotor with 3D sculpted magnetocrystalline easy-axis, eliminating internal magnetic divergence and heavy iron yokes."
+            },
+            {
+                title: "Aperiodic Fractal-Levitation Monolith",
+                file: "US Patent Application - Aperiodic Fractal-Levitation Monolith.html",
+                desc: "Synergistic rotor architecture combining non-integer fractal topography and aperiodic tiling to nullify harmonic resonance and provide passive levitation."
+            },
+            {
+                title: "Asymmetric Coercivity Levitation-Torque Hybrid",
+                file: "US Patent Application - Asymmetric Coercivity Levitation-Torque Hybrid.html",
+                desc: "Self-bearing PMSM rotor utilizing spatial coercivity profiling to generate passive levitation bias without active magnetic bearings."
+            },
+            {
+                title: "Fractal-Branched Pole Shoes",
+                file: "US Patent Application - Fractal-Branched Pole Shoes.html",
+                desc: "High-torque-density poles using self-similar fractal geometries to multiply effective magnetic boundary length within constrained diameters."
+            },
+            {
+                title: "Multi-Ring Coercivity Gearbox",
+                file: "US Patent Application - Multi-Ring Coercivity Gearbox.html",
+                desc: "Solid-state magnetic transmission embedded in concentric coercivity rings, enabling pole-count gear shifting via stator field modulation."
+            },
+            {
+                title: "Quasi-Crystal Coercivity Rotor",
+                file: "US Patent Application - Quasi-Crystal Coercivity Rotor.html",
+                desc: "Zero-cogging rotor using deterministic aperiodic (Penrose) tiling to eliminate Bragg peaks and harmonic overlap with stator slots."
+            },
+            {
+                title: "Solid-State Bearingless Generator",
+                file: "US Patent Application - Solid-State Bearingless Generator.html",
+                desc: "Low-RPM generator for renewable energy featuring fractal poles, aperiodic distribution, and concentric coercivity gear rings for optimization."
+            },
+            {
+                title: "Solid-State EV Traction Powertrain",
+                file: "US Patent Application - Solid-State EV Traction Powertrain.html",
+                desc: "Full EV powertrain eliminating gearboxes and bearings through ironless 3D anisotropy and thermomagnetic magnetic gear shifting."
+            },
+            {
+                title: "The Synergistic Aperiodic Fractal-Levitation Monolith",
+                file: "US Patent Application - The Synergistic Aperiodic Fractal-Levitation Monolith.html",
+                desc: "Unified design characterzed by fractal boundary topography, deterministic aperiodic distribution, and macroscopic asymmetric biasing."
+            },
+            {
+                title: "Thermal-Coercivity Gate Rotor",
+                file: "US Patent Application - Thermal-Coercivity Gate Rotor.html",
+                desc: "Dynamically reconfigurable rotor morphing pole counts in-situ via localized thermal modulation of lower-coercivity annuli."
+            },
+            {
+                title: "Thermomagnetic Ironless Transmission",
+                file: "US Patent Application - Thermomagnetic Ironless Transmission.html",
+                desc: "Ironless magnetic transmission using thermal-coercivity gating as a 'thermomagnetic clutch' for seamless pole reconfiguration."
+            }
+        ];
+
+        const list = document.getElementById('patent-list');
+        const viewer = document.getElementById('document-viewer');
+        const placeholder = document.getElementById('placeholder');
+
+        patents.forEach((p, index) => {
+            const item = document.createElement('div');
+            item.className = 'patent-item';
+            item.innerHTML = `
+                <h2>${p.title}</h2>
+                <p>${p.desc}</p>
+            `;
+            item.onclick = () => loadDoc(p.file);
+            list.appendChild(item);
+
+            // Anime.js entrance animation
+            anime({
+                targets: item,
+                translateX: [-100, 0],
+                opacity: [0, 1],
+                delay: index * 100,
+                easing: 'easeOutExpo'
+            });
+        });
+
+        function loadDoc(file) {
+            viewer.src = file;
+            viewer.style.display = 'block';
+            placeholder.style.display = 'none';
+            
+            anime({
+                targets: '#viewer-container',
+                borderColor: ['#ff9d00', '#00f2ff'],
+                duration: 1000,
+                easing: 'linear'
+            });
+        }
+
+        function closeDoc() {
+            viewer.style.display = 'none';
+            placeholder.style.display = 'block';
+            viewer.src = '';
+        }
+
+        function printDoc() {
+            if (viewer.src) {
+                viewer.contentWindow.focus();
+                viewer.contentWindow.print();
+            } else {
+                alert("NO ASSET LOADED FOR PRINTING");
+            }
+        }
+
+        // Three.js Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
+        const material = new THREE.MeshBasicMaterial({ color: 0x00f2ff, wireframe: true, transparent: true, opacity: 0.1 });
+        const torusKnot = new THREE.Mesh(geometry, material);
+        scene.add(torusKnot);
+
+        camera.position.z = 30;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            torusKnot.rotation.x += 0.005;
+            torusKnot.rotation.y += 0.005;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Mouse interaction for background
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) - 0.5;
+            const y = (e.clientY / window.innerHeight) - 0.5;
+            torusKnot.rotation.x = y * 2;
+            torusKnot.rotation.y = x * 2;
+        });
+
+    </script>
+</body>
+</html>

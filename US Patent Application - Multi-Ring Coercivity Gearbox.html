@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Users/mikea/Downloads/ai_studio_code%20(22).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Patent Application - Multi-Ring Coercivity Gearbox</title>
+
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="./US Patent Application - Multi-Ring Coercivity Gearbox_files/katex.min.css">
+    <script defer="" src="./US Patent Application - Multi-Ring Coercivity Gearbox_files/katex.min.js.download"></script>
+    <script defer="" src="./US Patent Application - Multi-Ring Coercivity Gearbox_files/auto-render.min.js.download"></script>
+
+    <!-- Chart.js for comparative non-obviousness graphs -->
+    <script src="./US Patent Application - Multi-Ring Coercivity Gearbox_files/chart.js.download"></script>
+
+    <!-- Mermaid.js for enablement flowcharts -->
+    <script src="./US Patent Application - Multi-Ring Coercivity Gearbox_files/mermaid.min.js.download"></script>
+
+    <style>
+        /* CSS4 Features: Custom Properties, Nesting, Clamp */
+        :root {
+            --bg-body: #e5e7eb;
+            --bg-paper: #ffffff;
+            --text-main: #000000;
+            --text-muted: #374151;
+            --font-patent: "Times New Roman", Times, serif;
+            --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --ink: #000000;
+            --page-width: 8.5in;
+            --page-padding: 1in;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-patent);
+            font-size: 12pt;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        /* Patent Document Wrapper */
+        .patent-doc {
+            background-color: var(--bg-paper);
+            width: 100%;
+            max-width: var(--page-width);
+            padding: clamp(1rem, 5vw, var(--page-padding));
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            counter-reset: claim-counter;
+        }
+
+        /* USPTO Header Styles */
+        .uspto-header {
+            text-align: center;
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+
+            h1 { font-size: 18pt; text-transform: uppercase; margin-bottom: 0.5rem; }
+            .meta-grid {
+                display: grid;
+                grid-template-columns: 150px 1fr;
+                text-align: left;
+                font-family: var(--font-sans);
+                font-size: 10pt;
+                gap: 0.25rem;
+            }
+        }
+
+        /* Section Headers */
+        h2 {
+            font-size: 14pt;
+            text-align: center;
+            text-transform: uppercase;
+            margin: 2rem 0 1rem 0;
+        }
+
+        h3 {
+            font-size: 12pt;
+            font-style: italic;
+            margin: 1.5rem 0 0.5rem 0;
+            text-decoration: underline;
+        }
+
+        /* Numbered Paragraphs */
+        .para {
+            text-indent: 0.5in;
+            margin-bottom: 0.5rem;
+            text-align: justify;
+        }
+        
+        .para::before {
+            content: attr(data-pid) " ";
+            font-weight: bold;
+            font-family: var(--font-sans);
+            margin-left: -0.5in;
+        }
+
+        /* Claims */
+        .claims-section {
+            margin-top: 3rem;
+            border-top: 1px solid var(--ink);
+            padding-top: 1rem;
+        }
+        .claim {
+            margin-bottom: 1rem;
+            text-align: justify;
+            counter-increment: claim-counter;
+        }
+        .claim::before {
+            content: counter(claim-counter) ". ";
+            font-weight: bold;
+        }
+        .claim-dependent {
+            padding-left: 0.5in;
+        }
+
+        /* Technical Drawings & Visuals */
+        .figure-block {
+            margin: 3rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid #ccc;
+            padding: 1rem;
+            page-break-inside: avoid;
+        }
+
+        .fig-label {
+            font-family: var(--font-sans);
+            font-weight: bold;
+            font-size: 14pt;
+            margin-top: 1rem;
+        }
+
+        .chart-wrapper {
+            width: 100%;
+            height: 300px;
+            max-width: 600px;
+        }
+
+        .svg-wrapper {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        svg.patent-drawing {
+            width: 100%;
+            height: auto;
+            stroke: var(--ink);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        /* Math Block */
+        .math-display {
+            overflow-x: auto;
+            margin: 1rem 0;
+            display: flex;
+            justify-content: center;
+            font-size: 13pt;
+        }
+
+        @media print {
+            body { background: none; padding: 0; }
+            .patent-doc { box-shadow: none; border: none; max-width: 100%; }
+            .figure-block { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <article class="patent-doc">
+        
+        <header class="uspto-header">
+            <h1>United States Patent Application</h1>
+            <div class="meta-grid">
+                <strong>Title:</strong>
+                <span>MULTI-RING COERCIVITY GEARBOX FOR SOLID-STATE MAGNETIC TRANSMISSION IN ELECTRO-MECHANICAL MACHINES</span>
+                
+                <strong>Inventor(s):</strong>
+                <span>Michael Rapoport</span>
+                
+                <strong>Assignee:</strong>
+                <span>Polaritronics, Inc.</span>
+                
+                <strong>App. Number:</strong>
+                <span>TBD (Draft)</span>
+            </div>
+        </header>
+
+        <h2>Abstract of the Disclosure</h2>
+        <div class="para" data-pid="[0001]">A solid-state, contactless magnetic transmission embedded entirely within the monolithic material physics of a permanent magnet rotor. The rotor comprises a cylindrical body divided radially into a plurality of concentric annular rings defined by sharp step-functions in intrinsic coercivity. An outer ring comprises a low-coercivity material patterned with a low pole count; a middle ring comprises a medium-coercivity material patterned with an intermediate pole count; and an inner ring comprises a high-coercivity material patterned with a high pole count. By modulating the amplitude of an applied stator magnetic field, the stator selectively penetrates specific coercivity barriers to magnetically engage a target annular ring while saturating outer rings. This architecture actively shifts the operative pole-count "gear" of the electric machine on-the-fly, providing the extreme starting torque of a high-pole machine and the massive top-speed capability of a low-pole machine without the use of dual-rotors, mechanical gearboxes, or mechanical clutches.</div>
+
+        <h2>Cross-Reference to Related Applications</h2>
+        <div class="para" data-pid="[0002]">Not Applicable.</div>
+
+        <h2>Background of the Invention</h2>
+        
+        <h3>1. Field of the Invention</h3>
+        <div class="para" data-pid="[0003]">The present invention relates generally to permanent magnet synchronous machines (PMSMs) and variable-speed drives. More specifically, the invention relates to dynamic spatial pole reconfiguration using intrinsic material coercivity barriers to achieve a solid-state magnetic Continuously Variable Transmission (CVT).</div>
+
+        <h3>2. Description of the Related Art</h3>
+        <div class="para" data-pid="[0004]">Electric vehicles and industrial drives face a fundamental compromise between torque and speed. High torque density requires a high magnetic pole count (e.g., 12 to 24 poles), but such machines suffer severe high-speed limitations due to rapid accumulation of back-electromotive force (back-EMF) and high electrical frequencies. Low pole-count machines (e.g., 2 or 4 poles) excel at high speeds but suffer from poor low-speed torque. To resolve this, automotive powertrains employ mechanical gearboxes (such as single-speed reducers or multi-speed transmissions), which add extreme mechanical complexity, friction, lubrication requirements, and mass.</div>
+
+        <div class="para" data-pid="[0005]">Prior art "Magnetic Gears" (e.g., U.S. Pat. No. 6,872,073) attempt to solve this by using magnetic fields rather than physical teeth to transmit torque. However, conventional magnetic gears require an inner high-speed permanent magnet rotor, an outer low-speed permanent magnet rotor, and a stationary ferromagnetic modulator ring situated between them. This multi-body architecture is bulky, prone to catastrophic slippage, and requires multiple sets of mechanical bearings.</div>
+
+        <div class="para" data-pid="[0006]">To overcome obviousness (35 U.S.C. 103) relative to "multi-layer Interior Permanent Magnet (IPM) rotors": Multi-layer IPM rotors utilize multiple layers of identical magnets inserted into v-shaped slots within a steel rotor to shape reluctance torque. They do not alter the fundamental pole count of the machine during operation. The present invention teaches away from multi-rotor assemblies and multi-layer reluctance shaping by defining a singular, monolithic rotor having **radial step-functions of intrinsic coercivity (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">H_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>)**, wherein each concentric layer acts as a distinct operative machine with a different pole count. The stator acts as an electromagnetic clutch, dynamically selecting which coercivity layer it couples with based purely on the amplitude of the applied stator field.</div>
+
+        <h2>Summary of the Invention</h2>
+        <div class="para" data-pid="[0007]">The present invention provides a solid-state "Magnetic Gearbox" embedded seamlessly into the solid state of the rotor material, entirely eliminating the need for separate rotating mechanical components.</div>
+
+        <div class="para" data-pid="[0008]">In a preferred embodiment, the monolithic rotor cylinder is divided into concentric annular rings separated by sharp coercivity boundaries. For example, a three-speed rotor configuration comprises:
+        (1) An Outer Ring comprising a low-coercivity (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3011em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>) magnetic material magnetized in a 4-pole pattern;
+        (2) A Middle Ring comprising a medium-coercivity (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3011em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>) material magnetized in an 8-pole pattern; and
+        (3) An Inner Ring comprising a high-coercivity (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mn>3</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3011em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mtight">3</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>) material magnetized in a 12-pole pattern.</div>
+
+        <div class="para" data-pid="[0009]">The stator winding is designed to inject multiple spatial harmonics. The mechanism of "shifting gears" relies on the magnetic penetration depth of the applied stator field (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>p</mi><mi>p</mi><mi>l</mi><mi>i</mi><mi>e</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{applied}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right: 0.0197em;">ppl</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span>), which is directly proportional to the stator current (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">I_d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>). 
+        When <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>p</mi><mi>p</mi><mi>l</mi><mi>i</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>&lt;</mo><msub><mi>H</mi><mrow><mi>c</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H_{applied} &lt; H_{c1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right: 0.0197em;">ppl</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3011em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>, the stator field weakly interacts with the outer 4-pole ring (High Speed, Low Torque gear).
+        When <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>p</mi><mi>p</mi><mi>l</mi><mi>i</mi><mi>e</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{applied}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right: 0.0197em;">ppl</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span> exceeds <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3011em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> but is less than <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3011em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>, the outer ring magnetically saturates (becoming effectively transparent/locked), and the stator field penetrates to deeply couple with the 8-pole Middle Ring (Medium Speed/Torque gear).
+        When <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>p</mi><mi>p</mi><mi>l</mi><mi>i</mi><mi>e</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{applied}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right: 0.0197em;">ppl</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span> is maximized to exceed <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3011em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>, the stator field punches through to couple with the stiff 12-pole Inner Ring (Low Speed, High Torque gear).</div>
+
+        <div class="para" data-pid="[0010]">This architecture provides a contactless transmission shifting mechanism dictated entirely by the drive inverter's current vector, yielding massive torque density for acceleration and hyper-efficient low-pole operation for high-speed cruise.</div>
+
+        <h2>Brief Description of the Drawings</h2>
+        <div class="para" data-pid="[0011]"><strong>FIG. 1</strong> is an isometric, partially sectioned schematic view of the Multi-Ring Coercivity Gearbox rotor, illustrating the distinct concentric coercivity rings.</div>
+        <div class="para" data-pid="[0012]"><strong>FIG. 2</strong> is an analytical graph defining the discrete step-functions in intrinsic coercivity across the radial depth of the rotor.</div>
+        <div class="para" data-pid="[0013]"><strong>FIG. 3</strong> is a flowchart indicating the stator control methodology for penetrating coercivity barriers to achieve solid-state gear shifting.</div>
+        <div class="para" data-pid="[0014]"><strong>FIG. 4</strong> is a simulated operational chart demonstrating effective pole-count shifting as a function of applied stator current.</div>
+
+        <!-- DRAWINGS SECTION INTEGRATED -->
+        <div class="figure-block">
+            <div class="svg-wrapper">
+                <!-- SVG Isometric Rotor - Multi-Ring Coercivity Gearbox -->
+                <svg class="patent-drawing" viewBox="-150 -100 300 250" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="scale(1, 0.5) rotate(45)">
+                        <!-- Outer Ring (Low Hc, 4-Pole) -->
+                        <circle cx="0" cy="0" r="100" stroke-width="3"></circle>
+                        <circle cx="0" cy="0" r="80" stroke-width="1" stroke-dasharray="2,2"></circle>
+                        
+                        <!-- Middle Ring (Medium Hc, 8-Pole) -->
+                        <circle cx="0" cy="0" r="70" stroke-width="3"></circle>
+                        <circle cx="0" cy="0" r="50" stroke-width="1" stroke-dasharray="2,2"></circle>
+                        
+                        <!-- Inner Ring (High Hc, 12-Pole) -->
+                        <circle cx="0" cy="0" r="40" fill="rgba(0,0,0,0.15)" stroke-width="3"></circle>
+                        <circle cx="0" cy="0" r="15" fill="#fff" stroke-width="1"></circle> <!-- Shaft -->
+                    </g>
+                    <!-- 3D Cylinder Extrusions for the rings -->
+                    <!-- Outer -->
+                    <path d="M-70.7 35.3 L-70.7 135.3 A100 50 0 0 0 70.7 135.3 L70.7 35.3" stroke-width="2"></path>
+                    <!-- Middle -->
+                    <path d="M-49.5 24.7 L-49.5 124.7 A70 35 0 0 0 49.5 124.7 L49.5 24.7" stroke-width="2"></path>
+                    <!-- Inner -->
+                    <path d="M-28.2 14.1 L-28.2 114.1 A40 20 0 0 0 28.2 114.1 L28.2 14.1" stroke-width="2"></path>
+                    
+                    <!-- Reference Lines & Numbers -->
+                    <line x1="-65" y1="90" x2="-110" y2="100" stroke-width="1"></line>
+                    <text x="-140" y="105" font-family="sans-serif" font-size="12" stroke="none" fill="#000">102</text>
+                    
+                    <line x1="-40" y1="70" x2="-110" y2="60" stroke-width="1"></line>
+                    <text x="-140" y="65" font-family="sans-serif" font-size="12" stroke="none" fill="#000">104</text>
+                    
+                    <line x1="-20" y1="50" x2="-110" y2="20" stroke-width="1"></line>
+                    <text x="-140" y="25" font-family="sans-serif" font-size="12" stroke="none" fill="#000">106</text>
+                </svg>
+            </div>
+            <div class="fig-label">FIG. 1</div>
+        </div>
+
+        <div class="figure-block">
+            <div class="chart-wrapper">
+                <canvas id="fig2Chart" width="886" height="450" style="display: block; box-sizing: border-box; height: 300px; width: 590.7px;"></canvas>
+            </div>
+            <div class="fig-label">FIG. 2</div>
+        </div>
+
+        <div class="figure-block" style="width: 100%;">
+            <div class="mermaid" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="-8 -8 347.63543701171875 1657.479248046875" style="max-width: 347.63543701171875px;" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid-1777345367543"><style>#mermaid-1777345367543{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}#mermaid-1777345367543 .error-icon{fill:#552222;}#mermaid-1777345367543 .error-text{fill:#552222;stroke:#552222;}#mermaid-1777345367543 .edge-thickness-normal{stroke-width:2px;}#mermaid-1777345367543 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1777345367543 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1777345367543 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1777345367543 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1777345367543 .marker{fill:#333333;stroke:#333333;}#mermaid-1777345367543 .marker.cross{stroke:#333333;}#mermaid-1777345367543 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1777345367543 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#mermaid-1777345367543 .cluster-label text{fill:#333;}#mermaid-1777345367543 .cluster-label span,#mermaid-1777345367543 p{color:#333;}#mermaid-1777345367543 .label text,#mermaid-1777345367543 span,#mermaid-1777345367543 p{fill:#333;color:#333;}#mermaid-1777345367543 .node rect,#mermaid-1777345367543 .node circle,#mermaid-1777345367543 .node ellipse,#mermaid-1777345367543 .node polygon,#mermaid-1777345367543 .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#mermaid-1777345367543 .flowchart-label text{text-anchor:middle;}#mermaid-1777345367543 .node .label{text-align:center;}#mermaid-1777345367543 .node.clickable{cursor:pointer;}#mermaid-1777345367543 .arrowheadPath{fill:#333333;}#mermaid-1777345367543 .edgePath .path{stroke:#333333;stroke-width:2.0px;}#mermaid-1777345367543 .flowchart-link{stroke:#333333;fill:none;}#mermaid-1777345367543 .edgeLabel{background-color:#e8e8e8;text-align:center;}#mermaid-1777345367543 .edgeLabel rect{opacity:0.5;background-color:#e8e8e8;fill:#e8e8e8;}#mermaid-1777345367543 .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#mermaid-1777345367543 .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#mermaid-1777345367543 .cluster text{fill:#333;}#mermaid-1777345367543 .cluster span,#mermaid-1777345367543 p{color:#333;}#mermaid-1777345367543 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1777345367543 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#mermaid-1777345367543 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="6" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1777345367543_flowchart-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1777345367543_flowchart-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1777345367543_flowchart-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1777345367543_flowchart-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart" id="mermaid-1777345367543_flowchart-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart" id="mermaid-1777345367543_flowchart-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid-1777345367543_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-A LE-B" id="L-A-B-0" d="M165.818,40.594L165.818,44.76C165.818,48.927,165.818,57.26,165.818,64.71C165.818,72.16,165.818,78.727,165.818,82.01L165.818,85.294"></path><path marker-end="url(#mermaid-1777345367543_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-B LE-C" id="L-B-C-0" d="M165.818,131.188L165.818,135.354C165.818,139.521,165.818,147.854,165.818,155.304C165.818,162.754,165.818,169.321,165.818,172.604L165.818,175.888"></path><path marker-end="url(#mermaid-1777345367543_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-C LE-D" id="L-C-D-0" d="M165.818,221.781L165.818,225.948C165.818,230.115,165.818,238.448,165.818,245.898C165.818,253.348,165.818,259.915,165.818,263.198L165.818,266.481"></path><path marker-end="url(#mermaid-1777345367543_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-D LE-E" id="L-D-E-0" d="M165.818,312.375L165.818,316.542C165.818,320.708,165.818,329.042,165.884,336.575C165.95,344.109,166.082,350.842,166.148,354.209L166.214,357.576"></path><path marker-end="url(#mermaid-1777345367543_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-E LE-F" id="L-E-F-0" d="M166.318,606.5L166.234,612.716C166.151,618.932,165.984,631.365,165.901,642.997C165.818,654.629,165.818,665.461,165.818,670.878L165.818,676.294"></path><path marker-end="url(#mermaid-1777345367543_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-F LE-G" id="L-F-G-0" d="M165.818,722.188L165.818,726.354C165.818,730.521,165.818,738.854,165.884,746.388C165.95,753.921,166.082,760.655,166.148,764.022L166.214,767.389"></path><path marker-end="url(#mermaid-1777345367543_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-G LE-H" id="L-G-H-0" d="M166.318,955.813L166.234,962.029C166.151,968.245,165.984,980.677,165.901,992.309C165.818,1003.942,165.818,1014.774,165.818,1020.19L165.818,1025.606"></path><path marker-end="url(#mermaid-1777345367543_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-H LE-I" id="L-H-I-0" d="M165.818,1071.5L165.818,1075.667C165.818,1079.833,165.818,1088.167,165.818,1095.617C165.818,1103.067,165.818,1109.633,165.818,1112.917L165.818,1116.2"></path><path marker-end="url(#mermaid-1777345367543_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-I LE-J" id="L-I-J-0" d="M165.818,1162.094L165.818,1166.26C165.818,1170.427,165.818,1178.76,165.818,1186.21C165.818,1193.66,165.818,1200.227,165.818,1203.51L165.818,1206.794"></path><path marker-end="url(#mermaid-1777345367543_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-J LE-K" id="L-J-K-0" d="M165.818,1252.688L165.818,1256.854C165.818,1261.021,165.818,1269.354,165.884,1276.888C165.95,1284.421,166.082,1291.155,166.148,1294.522L166.214,1297.889"></path><path marker-end="url(#mermaid-1777345367543_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-K LE-L" id="L-K-L-0" d="M166.318,1525.792L166.234,1532.008C166.151,1538.224,165.984,1550.656,165.901,1562.289C165.818,1573.921,165.818,1584.753,165.818,1590.169L165.818,1595.585"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 643.796875)" class="edgeLabel"><g transform="translate(-11.328125, -12.796875)" class="label"><foreignobject height="25.59375" width="22.65625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">Yes</span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 993.109375)" class="edgeLabel"><g transform="translate(-11.328125, -12.796875)" class="label"><foreignobject height="25.59375" width="22.65625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">Yes</span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 1563.0885467529297)" class="edgeLabel"><g transform="translate(-11.328125, -12.796875)" class="label"><foreignobject height="25.59375" width="22.65625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">Yes</span></div></foreignobject></g></g></g><g class="nodes"><g transform="translate(165.81771850585938, 20.296875)" id="flowchart-A-0" class="node default default flowchart-label"><rect height="40.59375" width="178.625" y="-20.296875" x="-89.3125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-81.8125, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="163.625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Start: Low Current (Id)</span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 110.890625)" id="flowchart-B-1" class="node default default flowchart-label"><rect height="40.59375" width="220.3854217529297" y="-20.296875" x="-110.19271087646484" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-102.69271087646484, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="205.3854217529297"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Stator Field H_applied &lt; Hc1</span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 201.484375)" id="flowchart-C-3" class="node default default flowchart-label"><rect height="40.59375" width="213.33334350585938" y="-20.296875" x="-106.66667175292969" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-99.16667175292969, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="198.33334350585938"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Couples to Outer Ring (102)</span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 292.078125)" id="flowchart-D-5" class="node default default flowchart-label"><rect height="40.59375" width="282.1770935058594" y="-20.296875" x="-141.0885467529297" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-133.5885467529297, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="267.1770935058594"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Operates in 4-Pole (High Speed Gear)</span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 484.1875)" id="flowchart-E-7" class="node default default flowchart-label"><polygon style="" transform="translate(-121.8125,121.8125)" class="label-container" points="121.8125,0 243.625,-121.8125 121.8125,-243.625 0,-121.8125"></polygon><g transform="translate(-94.015625, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="188.03125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Torque Demand Increases?</span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 701.890625)" id="flowchart-F-9" class="node default default flowchart-label"><rect height="40.59375" width="161.53125" y="-20.296875" x="-80.765625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-73.265625, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="146.53125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Inverter increases Id</span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 863.75)" id="flowchart-G-11" class="node default default flowchart-label"><polygon style="" transform="translate(-91.5625,91.5625)" class="label-container" points="91.5625,0 183.125,-91.5625 91.5625,-183.125 0,-91.5625"></polygon><g transform="translate(-63.765625, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="127.53125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">H_applied &gt; Hc1 ?</span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 1051.203125)" id="flowchart-H-13" class="node default default flowchart-label"><rect height="40.59375" width="253.7604217529297" y="-20.296875" x="-126.88021087646484" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-119.38021087646484, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="238.7604217529297"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Outer Ring Saturates / Modulates</span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 1141.796875)" id="flowchart-I-15" class="node default default flowchart-label"><rect height="40.59375" width="281" y="-20.296875" x="-140.5" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-133, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="266"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Field Penetrates to Middle Ring (104)</span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 1232.390625)" id="flowchart-J-17" class="node default default flowchart-label"><rect height="40.59375" width="280.41668701171875" y="-20.296875" x="-140.20834350585938" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-132.70834350585938, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="265.41668701171875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Operates in 8-Pole (Mid Torque Gear)</span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 1413.9895858764648)" id="flowchart-K-19" class="node default default flowchart-label"><polygon style="" transform="translate(-111.30208587646484,111.30208587646484)" class="label-container" points="111.30208587646484,0 222.6041717529297,-111.30208587646484 111.30208587646484,-222.6041717529297 0,-111.30208587646484"></polygon><g transform="translate(-83.50521087646484, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="167.0104217529297"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Max Torque Demanded?</span></div></foreignobject></g></g><g transform="translate(165.81771850585938, 1621.1822967529297)" id="flowchart-L-21" class="node default default flowchart-label"><rect height="40.59375" width="331.63543701171875" y="-20.296875" x="-165.81771850585938" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-158.31771850585938, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="316.63543701171875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">H_applied &gt; Hc2 -&gt; Engages Inner Ring (106)</span></div></foreignobject></g></g></g></g></g></svg></div>
+            <div class="fig-label">FIG. 3</div>
+        </div>
+
+        <div class="figure-block">
+            <div class="chart-wrapper">
+                <canvas id="fig4Chart" width="886" height="450" style="display: block; box-sizing: border-box; height: 300px; width: 590.7px;"></canvas>
+            </div>
+            <div class="fig-label">FIG. 4</div>
+        </div>
+        <!-- END DRAWINGS -->
+
+        <h2>Detailed Description of the Invention</h2>
+        <div class="para" data-pid="[0015]">The present invention will now be described fully hereinafter with reference to the accompanying mathematical frameworks and structural definitions, in which preferred embodiments of the invention are shown.</div>
+
+        <h3>I. Mathematical Formulation of the Magnetic Transmission</h3>
+        <div class="para" data-pid="[0016]">The total electromechanical torque <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{total}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.1389em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right: 0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> produced by the multi-ring rotor is a superposition of the individually engaged annular rings. A specific annular ring <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span> contributes to the torque output only if the stator's applied magnetic field amplitude <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>p</mi><mi>p</mi><mi>l</mi><mi>i</mi><mi>e</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{applied}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right: 0.0197em;">ppl</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span> penetrates its physical depth and effectively interacts with its coercive barrier <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{ci}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3117em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>.</div>
+
+        <div class="para" data-pid="[0017]">This interaction is mathematically formalized by the Heaviside step function <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">H</mi></mrow><annotation encoding="application/x-tex">\mathcal{H}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathcal" style="margin-right: 0.0097em;">H</span></span></span></span></span>, which dictates magnetic coupling based on the thresholding of applied field against intrinsic coercivity:</div>
+
+        <div class="math-display">
+            <span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mi mathvariant="script">H</mi><mo stretchy="false">(</mo><msub><mi>H</mi><mrow><mi>a</mi><mi>p</mi><mi>p</mi><mi>l</mi><mi>i</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>−</mo><msub><mi>H</mi><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">)</mo><mo>⋅</mo><msub><mi>C</mi><mi>i</mi></msub><msub><mi mathvariant="normal">Φ</mi><mi>i</mi></msub><msub><mi>I</mi><mi>q</mi></msub></mrow><annotation encoding="application/x-tex"> T_{total} = \sum_{i=1}^{k} \mathcal{H}(H_{applied} - H_{c(i-1)}) \cdot C_i \Phi_i I_q </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.1389em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right: 0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 3.1138em; vertical-align: -1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.8361em;"><span class="" style="top: -1.8723em; margin-left: 0em;"><span class="pstrut" style="height: 3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span class="" style="top: -3.05em;"><span class="pstrut" style="height: 3.05em;"></span><span class=""><span class="mop op-symbol large-op">∑</span></span></span><span class="" style="top: -4.3em; margin-left: 0em;"><span class="pstrut" style="height: 3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 1.2777em;"><span class=""></span></span></span></span></span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord mathcal" style="margin-right: 0.0097em;">H</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right: 0.0197em;">ppl</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 1.1052em; vertical-align: -0.3552em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3448em;"><span class="" style="top: -2.5198em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">i</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.3552em;"><span class=""></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3117em;"><span class="" style="top: -2.55em; margin-left: -0.0715em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span><span class="mord"><span class="mord">Φ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3117em;"><span class="" style="top: -2.55em; margin-left: 0em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0359em;">q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span></span>
+        </div>
+
+        <div class="para" data-pid="[0018]">Where <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span></span></span></span></span> is the total number of concentric rings, <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_{c(0)} = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.0385em; vertical-align: -0.3552em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3448em;"><span class="" style="top: -2.5198em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mopen mtight">(</span><span class="mord mtight">0</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.3552em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">0</span></span></span></span></span>, <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">C_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3117em;"><span class="" style="top: -2.55em; margin-left: -0.0715em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> is the machine constant for ring <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span>, <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Phi_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord">Φ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3117em;"><span class="" style="top: -2.55em; margin-left: 0em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> is the permanent magnet flux linkage of ring <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span>, and <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>q</mi></msub></mrow><annotation encoding="application/x-tex">I_q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0359em;">q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span> is the torque-producing quadrature current.</div>
+
+        <div class="para" data-pid="[0019]">Referring to FIG. 1, the rotor comprises an Outer Ring 102 (low <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3011em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>), a Middle Ring 104 (medium <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3011em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>), and an Inner Ring 106 (high <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mn>3</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3011em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mtight">3</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>). As the applied d-axis stator current (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">I_d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>) increases, <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>p</mi><mi>p</mi><mi>l</mi><mi>i</mi><mi>e</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{applied}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right: 0.0197em;">ppl</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span> increases proportionally.</div>
+
+        <div class="para" data-pid="[0020]">When <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>a</mi><mi>p</mi><mi>p</mi><mi>l</mi><mi>i</mi><mi>e</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{applied}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right: 0.0197em;">ppl</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span> surpasses <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3011em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>, the low-coercivity Outer Ring 102 is driven into deep magnetic saturation. In this saturated state, its incremental permeability approaches that of free space (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>r</mi></msub><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mu_r \to 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.625em; vertical-align: -0.1944em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: 0em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">1</span></span></span></span></span>), effectively rendering the Outer Ring 102 magnetically transparent to the primary stator flux. The flux then penetrates to physically couple with the stiffer, higher-pole Middle Ring 104.</div>
+
+        <h3>II. Distinguishing from Prior Art (Non-Obviousness)</h3>
+        <div class="para" data-pid="[0021]">To overcome prior art rejections under 35 U.S.C. 103, referring to FIG. 2, the radial coercivity landscape of the claimed invention is plotted. Traditional dual-rotor magnetic gears rely on a spatial air-gap separation and a physical steel modulator ring to create a gear ratio between two independent rotors.</div>
+        
+        <div class="para" data-pid="[0022]">The present invention teaches away from independent rotors. Instead, the "modulator" is the stator's applied field itself, which dynamically selects the active operating depth of a singular solid-state cylinder. The step-function coercivity boundaries physically shield the inner high-pole geometries during low-current, high-speed cruise, thereby eliminating the severe high-frequency iron losses typically associated with massive pole counts, without utilizing mechanical disconnect clutches.</div>
+
+        <h3>III. Physical Embodiment and Method of Enablement</h3>
+        <div class="para" data-pid="[0023]">To satisfy 35 U.S.C. 112, the physical manufacture of the step-function monolithic rotor is accomplished via co-sintering or multi-material additive manufacturing.</div>
+
+        <div class="para" data-pid="[0024]">In the co-sintering embodiment, differing grades of magnetic powder are deposited into concentric annular molds prior to pressing. For example, NdFeB with zero Dysprosium (low <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">H_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>) is deposited in the outer ring space. NdFeB with 4% Dysprosium (medium <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">H_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>) is deposited in the middle ring space. NdFeB heavily doped with Dysprosium and Terbium (extreme <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">H_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>) is deposited in the inner core space. The multi-powder assembly is pressed and co-sintered into a single monolithic blank.</div>
+
+        <div class="para" data-pid="[0025]">Subsequent magnetization is performed utilizing depth-calibrated capacitive discharge magnetizers, applying specific spatial harmonic patterns to specific radial depths, thereby writing the 4-pole, 8-pole, and 12-pole topologies directly into the respective annular rings of the co-sintered monolith.</div>
+
+        <h3>IV. Simulated Operational Results</h3>
+        <div class="para" data-pid="[0026]">Referring to FIG. 4, the solid-state shifting operation is plotted. As the direct-axis stator current (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">I_d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>) increases, the machine undergoes discrete step-changes in its effective operative pole count. This effectively mimics the discrete mechanical gear ratios of a traditional multi-speed transmission (e.g., 1st, 2nd, 3rd gear), yet accomplishes the shift electronically within milliseconds, with zero wear components, zero mechanical friction, and absolute torque continuity.</div>
+
+        <!-- CLAIMS SECTION -->
+        <div class="claims-section">
+            <h2>Claims</h2>
+            <div class="para"><strong>What is claimed is:</strong></div>
+            
+            <div class="claim">An electro-mechanical machine rotor comprising:<br>
+            a cylindrical rotor body divided radially into a plurality of concentric annular rings, comprising at least an outer annular ring and an inner annular ring;<br>
+            wherein the outer annular ring comprises a first magnetic material having a first intrinsic coercivity and is patterned with a first magnetic pole count;<br>
+            wherein the inner annular ring comprises a second magnetic material having a second intrinsic coercivity and is patterned with a second magnetic pole count;<br>
+            wherein the second intrinsic coercivity is substantially higher than the first intrinsic coercivity; and<br>
+            whereby an applied stator magnetic field selectively engages the first magnetic pole count when an amplitude of the applied stator magnetic field is below the first intrinsic coercivity, and selectively engages the second magnetic pole count by magnetically saturating the outer annular ring when the amplitude of the applied stator magnetic field exceeds the first intrinsic coercivity.</div>
+
+            <div class="claim claim-dependent">The rotor of claim 1, further comprising a middle annular ring disposed radially between the outer annular ring and the inner annular ring, the middle annular ring comprising a third magnetic material having a third intrinsic coercivity and patterned with a third magnetic pole count, wherein the third intrinsic coercivity is greater than the first intrinsic coercivity and less than the second intrinsic coercivity.</div>
+
+            <div class="claim claim-dependent">The rotor of claim 2, wherein the first magnetic pole count is lower than the third magnetic pole count, and the third magnetic pole count is lower than the second magnetic pole count, establishing a solid-state multi-ratio magnetic transmission.</div>
+
+            <div class="claim claim-dependent">The rotor of claim 1, wherein the cylindrical rotor body is a monolithic co-sintered composite, and the boundary between the outer annular ring and the inner annular ring comprises a discrete step-function in chemical composition without physical separation or mechanical relative motion between the rings.</div>
+
+            <div class="claim">An electric drivetrain system comprising:<br>
+            a stator comprising multi-phase windings configured to inject a variable-amplitude primary magnetic field into an air gap;<br>
+            a singular, solid-state rotor disposed adjacent to the stator;<br>
+            wherein the solid-state rotor comprises a radial coercivity gradient defining concentric coercivity barriers; and<br>
+            a control logic module configured to dynamically shift an operative pole count of the electric drivetrain system by modulating a direct-axis current to step the variable-amplitude primary magnetic field across the concentric coercivity barriers, thereby selectively coupling the stator to independent concentric magnetic patterns embedded within the solid-state rotor.</div>
+
+            <div class="claim">A method of operating an electric machine as a solid-state continuously variable transmission, the method comprising the steps of:<br>
+            (a) operating a rotor having a low-coercivity low-pole-count outer layer and a high-coercivity high-pole-count inner layer by applying a low-amplitude stator field that magnetically interacts strictly with the low-coercivity low-pole-count outer layer to generate a high-speed, low-torque output;<br>
+            (b) receiving a demand for increased mechanical torque;<br>
+            (c) increasing the amplitude of the stator field until said amplitude exceeds an intrinsic coercivity threshold of the low-coercivity low-pole-count outer layer;<br>
+            (d) magnetically saturating the low-coercivity low-pole-count outer layer via the increased stator field, thereby rendering the outer layer magnetically transparent to primary flux linkage; and<br>
+            (e) coupling the increased stator field physically through the saturated outer layer and into the high-coercivity high-pole-count inner layer to generate a low-speed, high-torque output, wherein the step of coupling occurs without physical mechanical shifting or utilization of secondary rotor assemblies.</div>
+
+            <div class="claim claim-dependent">The method of claim 6, wherein the step of increasing the amplitude of the stator field comprises increasing a direct-axis current component from a drive inverter module.</div>
+
+        </div>
+    </article>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Initialize KaTeX Math Rendering
+            renderMathInElement(document.body, {
+                delimiters:[
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ],
+                throwOnError: false
+            });
+
+            // 2. Initialize Mermaid manually to guarantee rendering
+            mermaid.initialize({ startOnLoad: true, theme: 'default' });
+
+            // 3. Global Chart config for patent style (grayscale/black)
+            Chart.defaults.color = '#000';
+            Chart.defaults.font.family = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+
+            // FIG 2: Coercivity Step Function vs Radial Depth
+            const ctx2 = document.getElementById('fig2Chart').getContext('2d');
+            
+            // Radial depth from surface (0) to core (100)
+            const depth = Array.from({length: 100}, (_, i) => i);
+            
+            // Coercivity steps
+            const coercivityProfile = depth.map(d => {
+                if(d < 33) return 400; // Outer ring (Low Hc)
+                if(d < 66) return 1200; // Mid ring (Med Hc)
+                return 2400; // Inner ring (High Hc)
+            });
+
+            new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: depth,
+                    datasets:[
+                        {
+                            label: 'Intrinsic Coercivity (Hc) Profile',
+                            data: coercivityProfile,
+                            borderColor: '#000',
+                            borderWidth: 2,
+                            stepped: 'middle',
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: true, text: 'Radial Step-Functions Defining Internal Coercivity Barriers' }
+                    },
+                    scales: {
+                        x: { 
+                            title: { display: true, text: 'Radial Depth into Rotor (Surface → Core)' },
+                            ticks: { display: false }
+                        },
+                        y: { 
+                            title: { display: true, text: 'Intrinsic Coercivity Hc (kA/m)' },
+                            min: 0,
+                            max: 3000
+                        }
+                    }
+                }
+            });
+
+            // FIG 4: Gear Shifting (Effective Pole Count vs Stator Current)
+            const ctx4 = document.getElementById('fig4Chart').getContext('2d');
+            
+            // Stator Current (Amps)
+            const current =[0, 50, 100, 150, 200, 250, 300];
+            
+            // Effective Poles Engaged
+            const effectivePoles =[4, 4, 8, 8, 12, 12, 12];
+
+            new Chart(ctx4, {
+                type: 'line', // Ensure valid Chart.js core type
+                data: {
+                    labels: current,
+                    datasets:[
+                        {
+                            label: 'Operative Magnetic Pole Coupling',
+                            data: effectivePoles,
+                            borderColor: '#000',
+                            backgroundColor: 'rgba(0,0,0,0.1)',
+                            fill: true,
+                            borderWidth: 2,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#fff',
+                            stepped: 'middle' // Placed correctly in dataset options
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: true, text: 'Solid-State Magnetic "Gear Shifting" via Applied Field Amplitude' }
+                    },
+                    scales: {
+                        x: { title: { display: true, text: 'Applied Stator Modulating Current Id (Amperes)' } },
+                        y: { 
+                            title: { display: true, text: 'Effective Engaged Rotor Pole Count' },
+                            min: 0,
+                            max: 16,
+                            ticks: { stepSize: 4 }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+
+<div class="mermaidTooltip" style="opacity: 0;"></div></body></html>

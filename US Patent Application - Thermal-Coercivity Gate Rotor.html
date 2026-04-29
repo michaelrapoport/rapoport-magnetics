@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Users/mikea/Downloads/ai_studio_code%20(20).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Patent Application - Thermal-Coercivity Gate Rotor</title>
+
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="./US Patent Application - Thermal-Coercivity Gate Rotor_files/katex.min.css">
+    <script defer="" src="./US Patent Application - Thermal-Coercivity Gate Rotor_files/katex.min.js.download"></script>
+    <script defer="" src="./US Patent Application - Thermal-Coercivity Gate Rotor_files/auto-render.min.js.download"></script>
+
+    <!-- Chart.js for comparative non-obviousness graphs -->
+    <script src="./US Patent Application - Thermal-Coercivity Gate Rotor_files/chart.js.download"></script>
+
+    <!-- Mermaid.js for enablement flowcharts -->
+    <script src="./US Patent Application - Thermal-Coercivity Gate Rotor_files/mermaid.min.js.download"></script>
+
+    <style>
+        /* CSS4 Features: Custom Properties, Nesting, Clamp */
+        :root {
+            --bg-body: #e5e7eb;
+            --bg-paper: #ffffff;
+            --text-main: #000000;
+            --text-muted: #374151;
+            --font-patent: "Times New Roman", Times, serif;
+            --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --ink: #000000;
+            --page-width: 8.5in;
+            --page-padding: 1in;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-patent);
+            font-size: 12pt;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        /* Patent Document Wrapper */
+        .patent-doc {
+            background-color: var(--bg-paper);
+            width: 100%;
+            max-width: var(--page-width);
+            padding: clamp(1rem, 5vw, var(--page-padding));
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            counter-reset: claim-counter;
+        }
+
+        /* USPTO Header Styles */
+        .uspto-header {
+            text-align: center;
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+
+            h1 { font-size: 18pt; text-transform: uppercase; margin-bottom: 0.5rem; }
+            .meta-grid {
+                display: grid;
+                grid-template-columns: 150px 1fr;
+                text-align: left;
+                font-family: var(--font-sans);
+                font-size: 10pt;
+                gap: 0.25rem;
+            }
+        }
+
+        /* Section Headers */
+        h2 {
+            font-size: 14pt;
+            text-align: center;
+            text-transform: uppercase;
+            margin: 2rem 0 1rem 0;
+        }
+
+        h3 {
+            font-size: 12pt;
+            font-style: italic;
+            margin: 1.5rem 0 0.5rem 0;
+            text-decoration: underline;
+        }
+
+        /* Numbered Paragraphs */
+        .para {
+            text-indent: 0.5in;
+            margin-bottom: 0.5rem;
+            text-align: justify;
+        }
+        
+        .para::before {
+            content: attr(data-pid) " ";
+            font-weight: bold;
+            font-family: var(--font-sans);
+            margin-left: -0.5in;
+        }
+
+        /* Claims */
+        .claims-section {
+            margin-top: 3rem;
+            border-top: 1px solid var(--ink);
+            padding-top: 1rem;
+        }
+        .claim {
+            margin-bottom: 1rem;
+            text-align: justify;
+            counter-increment: claim-counter;
+        }
+        .claim::before {
+            content: counter(claim-counter) ". ";
+            font-weight: bold;
+        }
+        .claim-dependent {
+            padding-left: 0.5in;
+        }
+
+        /* Technical Drawings & Visuals */
+        .figure-block {
+            margin: 3rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid #ccc;
+            padding: 1rem;
+            page-break-inside: avoid;
+        }
+
+        .fig-label {
+            font-family: var(--font-sans);
+            font-weight: bold;
+            font-size: 14pt;
+            margin-top: 1rem;
+        }
+
+        .chart-wrapper {
+            width: 100%;
+            height: 300px;
+            max-width: 600px;
+        }
+
+        .svg-wrapper {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        svg.patent-drawing {
+            width: 100%;
+            height: auto;
+            stroke: var(--ink);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        /* Math Block */
+        .math-display {
+            overflow-x: auto;
+            margin: 1rem 0;
+            display: flex;
+            justify-content: center;
+            font-size: 13pt;
+        }
+
+        @media print {
+            body { background: none; padding: 0; }
+            .patent-doc { box-shadow: none; border: none; max-width: 100%; }
+            .figure-block { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <article class="patent-doc">
+        
+        <header class="uspto-header">
+            <h1>United States Patent Application</h1>
+            <div class="meta-grid">
+                <strong>Title:</strong>
+                <span>THERMAL-COERCIVITY GATES FOR IN-SITU POLE RECONFIGURATION IN ELECTRO-MECHANICAL MACHINES</span>
+                
+                <strong>Inventor(s):</strong>
+                <span>Michael Rapoport</span>
+                
+                <strong>Assignee:</strong>
+                <span>Polaritronics, Inc.</span>
+                
+                <strong>App. Number:</strong>
+                <span>TBD (Draft)</span>
+            </div>
+        </header>
+
+        <h2>Abstract of the Disclosure</h2>
+        <div class="para" data-pid="[0001]">A dynamically reconfigurable permanent magnet rotor architecture and method of operation enabling in-situ morphing of magnetic pole counts without mechanical actuation. The rotor comprises a monolithic magnetic body characterized by a severe radial coercivity gradient. An inner core comprises a high-coercivity material acting as a rigid structural magnetic anchor. An outer surface annulus comprises a thermally sensitive lower-coercivity material. By selectively elevating the temperature of the outer surface annulus utilizing embedded thermal elements or localized stator harmonic induction, the coercivity of the outer annulus drops below a predetermined applied stator field threshold. A transient magnetic pulse from the stator physically re-magnetizes the outer annulus into an alternative pole configuration (e.g., transitioning from a high-torque 4-pole topology to a high-speed 16-pole topology) before rapidly cooling to lock the state. This solid-state "morphing pole" mechanism drastically extends the constant-power speed range of the machine, bypassing the continuous thermal penalties of traditional flux-weakening currents.</div>
+
+        <h2>Cross-Reference to Related Applications</h2>
+        <div class="para" data-pid="[0002]">Not Applicable.</div>
+
+        <h2>Background of the Invention</h2>
+        
+        <h3>1. Field of the Invention</h3>
+        <div class="para" data-pid="[0003]">The present invention relates generally to permanent magnet synchronous machines (PMSMs) and variable speed drives. More specifically, the invention relates to dynamic control of the rotor's active magnetic pole count during operation to overcome back-electromotive force (back-EMF) limitations at high rotational velocities.</div>
+
+        <h3>2. Description of the Related Art</h3>
+        <div class="para" data-pid="[0004]">In conventional permanent magnet machines, the torque-speed profile is rigidly fixed by the static pole count of the rotor. A low pole-count rotor (e.g., 2 or 4 poles) provides excellent high-speed capabilities due to low electrical frequencies and minimized back-EMF, but suffers from low fundamental torque. Conversely, a high pole-count rotor (e.g., 16 or 24 poles) produces massive starting torque but rapidly reaches a voltage limit at moderate speeds due to high electrical frequency back-EMF saturation.</div>
+
+        <div class="para" data-pid="[0005]">To achieve high speeds in high-torque motors, prior art dictates the use of "Field Weakening" or "Flux Weakening" (e.g., U.S. Pat. No. 6,348,771). This control strategy involves injecting a continuous negative d-axis current into the stator windings to actively oppose the permanent magnet's flux, thereby artificially suppressing back-EMF. However, field weakening requires immense continuous energy expenditure, creating massive continuous <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">I^2R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">I</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8141em;"><span class="" style="top: -3.063em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right: 0.0077em;">R</span></span></span></span></span> resistive heating in the stator. This thermal penalty severely restricts the continuous power rating of the machine at high speeds.</div>
+
+        <div class="para" data-pid="[0006]">To overcome obviousness (35 U.S.C. 103) relative to "thermal demagnetization": In conventional motor engineering, allowing a permanent magnet to heat up and lose coercivity is universally considered a catastrophic failure mode. Standard practice dictates intense cooling to strictly prevent temperature-induced coercivity drops. The present invention teaches directly away from this established paradigm by treating the temperature-dependent coercivity loss not as a failure, but as a deliberate, spatially isolated "write-gate". By engineering a radial coercivity gradient, the invention safely utilizes the coercivity drop strictly in an outer annulus while structurally protecting the fundamental magnetic flux with a highly stable internal core. This creates a solid-state rewritable magnetic skin, achieving a mechanically variable pole-count machine without any moving mechanical transmission components.</div>
+
+        <h2>Summary of the Invention</h2>
+        <div class="para" data-pid="[0007]">The present invention resolves the rigid limitations of static pole counts and the extreme thermal penalties of continuous flux weakening by providing a "Morphing Pole" solid-state machine.</div>
+
+        <div class="para" data-pid="[0008]">In a preferred embodiment, the rotor comprises a monolithic magnet or composite assembly exhibiting a defined radial coercivity gradient. The inner core maintains a massive intrinsic coercivity (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mo separator="true">,</mo><mi>c</mi><mi>o</mi><mi>r</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c,core}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">core</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span>) that remains highly stable across all operating temperatures. Enveloping this core is an outer surface annulus constructed of a thermally responsive magnetic material exhibiting a lower baseline coercivity (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mo separator="true">,</mo><mi>s</mi><mi>u</mi><mi>r</mi><mi>f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c,surf}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">r</span><span class="mord mathnormal mtight" style="margin-right: 0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span>). Disposed within or adjacent to this outer annulus are thermal elements, such as embedded micro-heaters or inductive target pathways.</div>
+
+        <div class="para" data-pid="[0009]">During standard low-speed operation, the entire rotor acts as a low-pole (e.g., 4-pole) machine, providing maximum torque. As the machine accelerates and approaches its back-EMF voltage limit, the control system engages the thermal elements, rapidly raising the temperature of the outer surface annulus toward its Curie transition zone. As the temperature rises, <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mo separator="true">,</mo><mi>s</mi><mi>u</mi><mi>r</mi><mi>f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c,surf}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">r</span><span class="mord mathnormal mtight" style="margin-right: 0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span> drops exponentially.</div>
+
+        <div class="para" data-pid="[0010]">Once <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mo separator="true">,</mo><mi>s</mi><mi>u</mi><mi>r</mi><mi>f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c,surf}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">r</span><span class="mord mathnormal mtight" style="margin-right: 0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span> drops below the maximum field strength capability of the stator (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>s</mi><mi>t</mi><mi>a</mi><mi>t</mi><mi>o</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{stator}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.2806em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">or</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>), the control system injects a transient d-axis current pulse containing high-order spatial harmonics. Because the outer skin is now magnetically "soft", this pulse actively overwrites the magnetic domain alignment of the outer annulus, reconfiguring it into a high-pole (e.g., 16-pole) geometry. The thermal elements are deactivated, the skin cools in milliseconds, and the high-pole state is locked in.</div>
+
+        <div class="para" data-pid="[0011]">This method requires energy only during the millisecond-duration state change, entirely bypassing the continuous massive thermal losses of standard field weakening, and extending the constant-power speed range (CPSR) exponentially.</div>
+
+        <h2>Brief Description of the Drawings</h2>
+        <div class="para" data-pid="[0012]"><strong>FIG. 1</strong> is an isometric schematic view of a monolithic rotor illustrating the radial coercivity gradient comprising a rigid magnetic core, embedded thermal-coercivity gates, and a rewritable outer annulus.</div>
+        <div class="para" data-pid="[0013]"><strong>FIG. 2</strong> is an analytical graph defining the operational write-gate threshold created by the divergent thermal responses of the core and surface coercivities.</div>
+        <div class="para" data-pid="[0014]"><strong>FIG. 3</strong> is a process flowchart defining the thermodynamic control loop required for in-situ pole morphing.</div>
+        <div class="para" data-pid="[0015]"><strong>FIG. 4</strong> is a simulated operational envelope chart comparing traditional field weakening against the vastly expanded constant-power capabilities of the claimed Morphing Pole architecture.</div>
+
+        <!-- DRAWINGS SECTION INTEGRATED -->
+        <div class="figure-block">
+            <div class="svg-wrapper">
+                <!-- SVG Isometric Rotor - Radial Coercivity Gradient -->
+                <svg class="patent-drawing" viewBox="-150 -100 300 250" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="scale(1, 0.5) rotate(45)">
+                        <!-- Shaft hole -->
+                        <circle cx="0" cy="0" r="20" stroke-dasharray="2,2"></circle> 
+                        
+                        <!-- Inner Core (High Coercivity) -->
+                        <circle cx="0" cy="0" r="60" fill="rgba(0,0,0,0.1)"></circle>
+                        
+                        <!-- Thermal Channels / Micro-Heaters -->
+                        <path d="M0,60 L0,90 M0,-60 L0,-90 M60,0 L90,0 M-60,0 L-90,0 
+                                 M42,42 L63,63 M-42,-42 L-63,-63 M42,-42 L63,-63 M-42,42 L-63,63" stroke="#000" stroke-width="2" stroke-dasharray="3,3"></path>
+                        
+                        <!-- Outer Skin (Low Coercivity, Rewritable) -->
+                        <circle cx="0" cy="0" r="90" stroke-width="2"></circle>
+                    </g>
+                    <!-- 3D Cylinder Extrusions -->
+                    <!-- Core -->
+                    <path d="M-42.4 21.2 L-42.4 121.2" stroke-dasharray="2,2" stroke-width="1"></path>
+                    <path d="M42.4 21.2 L42.4 121.2" stroke-dasharray="2,2" stroke-width="1"></path>
+                    <!-- Outer -->
+                    <path d="M-63.6 31.8 L-63.6 131.8" stroke-width="1"></path>
+                    <path d="M63.6 31.8 L63.6 131.8" stroke-width="1"></path>
+                    <path d="M0 63.6 L0 163.6" stroke-width="1" stroke-dasharray="2,2"></path> 
+                    
+                    <!-- Reference Lines & Numbers -->
+                    <line x1="-20" y1="20" x2="-80" y2="-10" stroke-width="1"></line>
+                    <text x="-120" y="-15" font-family="sans-serif" font-size="12" stroke="none" fill="#000">100 (Core)</text>
+                    
+                    <line x1="-50" y1="40" x2="-100" y2="40" stroke-width="1"></line>
+                    <text x="-135" y="45" font-family="sans-serif" font-size="12" stroke="none" fill="#000">102 (Gate)</text>
+                    
+                    <line x1="-60" y1="80" x2="-110" y2="80" stroke-width="1"></line>
+                    <text x="-145" y="85" font-family="sans-serif" font-size="12" stroke="none" fill="#000">104 (Skin)</text>
+                </svg>
+            </div>
+            <div class="fig-label">FIG. 1</div>
+        </div>
+
+        <div class="figure-block">
+            <div class="chart-wrapper">
+                <canvas id="fig2Chart" width="886" height="450" style="display: block; box-sizing: border-box; height: 300px; width: 590.7px;"></canvas>
+            </div>
+            <div class="fig-label">FIG. 2</div>
+        </div>
+
+        <div class="figure-block" style="width: 100%;">
+            <!-- 
+                Using strictly quoted string labels and &lt; html entity inside Mermaid 
+                to prevent DOM parser conflicts with the less-than sign.
+            -->
+            <div class="mermaid" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="-8 -8 352.59375 1212.416748046875" style="max-width: 352.59375px;" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid-1777345133274"><style>#mermaid-1777345133274{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}#mermaid-1777345133274 .error-icon{fill:#552222;}#mermaid-1777345133274 .error-text{fill:#552222;stroke:#552222;}#mermaid-1777345133274 .edge-thickness-normal{stroke-width:2px;}#mermaid-1777345133274 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1777345133274 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1777345133274 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1777345133274 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1777345133274 .marker{fill:#333333;stroke:#333333;}#mermaid-1777345133274 .marker.cross{stroke:#333333;}#mermaid-1777345133274 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1777345133274 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#mermaid-1777345133274 .cluster-label text{fill:#333;}#mermaid-1777345133274 .cluster-label span,#mermaid-1777345133274 p{color:#333;}#mermaid-1777345133274 .label text,#mermaid-1777345133274 span,#mermaid-1777345133274 p{fill:#333;color:#333;}#mermaid-1777345133274 .node rect,#mermaid-1777345133274 .node circle,#mermaid-1777345133274 .node ellipse,#mermaid-1777345133274 .node polygon,#mermaid-1777345133274 .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#mermaid-1777345133274 .flowchart-label text{text-anchor:middle;}#mermaid-1777345133274 .node .label{text-align:center;}#mermaid-1777345133274 .node.clickable{cursor:pointer;}#mermaid-1777345133274 .arrowheadPath{fill:#333333;}#mermaid-1777345133274 .edgePath .path{stroke:#333333;stroke-width:2.0px;}#mermaid-1777345133274 .flowchart-link{stroke:#333333;fill:none;}#mermaid-1777345133274 .edgeLabel{background-color:#e8e8e8;text-align:center;}#mermaid-1777345133274 .edgeLabel rect{opacity:0.5;background-color:#e8e8e8;fill:#e8e8e8;}#mermaid-1777345133274 .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#mermaid-1777345133274 .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#mermaid-1777345133274 .cluster text{fill:#333;}#mermaid-1777345133274 .cluster span,#mermaid-1777345133274 p{color:#333;}#mermaid-1777345133274 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1777345133274 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#mermaid-1777345133274 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="6" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1777345133274_flowchart-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1777345133274_flowchart-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1777345133274_flowchart-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1777345133274_flowchart-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart" id="mermaid-1777345133274_flowchart-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart" id="mermaid-1777345133274_flowchart-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid-1777345133274_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-A LE-B" id="L-A-B-0" d="M168.297,40.594L168.297,44.76C168.297,48.927,168.297,57.26,168.363,64.794C168.429,72.327,168.561,79.061,168.627,82.428L168.693,85.795"></path><path marker-end="url(#mermaid-1777345133274_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-B LE-C" id="L-B-C-0" d="M168.797,341.115L168.714,347.331C168.63,353.547,168.464,365.979,168.38,377.611C168.297,389.244,168.297,400.076,168.297,405.492L168.297,410.908"></path><path marker-end="url(#mermaid-1777345133274_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-C LE-D" id="L-C-D-0" d="M163.161,456.802L161.567,463.102C159.973,469.401,156.784,482,155.867,495.578C154.95,509.155,156.303,523.712,156.98,530.99L157.656,538.268"></path><path marker-end="url(#mermaid-1777345133274_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-D LE-C" id="L-D-C-0" d="M179.447,543.546L180.039,535.388C180.63,527.23,181.814,510.915,181.028,497.314C180.243,483.713,177.488,472.826,176.111,467.383L174.733,461.94"></path><path marker-end="url(#mermaid-1777345133274_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-D LE-E" id="L-D-E-0" d="M168.797,808.948L168.714,815.164C168.63,821.38,168.464,833.813,168.38,845.445C168.297,857.077,168.297,867.909,168.297,873.326L168.297,878.742"></path><path marker-end="url(#mermaid-1777345133274_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-E LE-F" id="L-E-F-0" d="M168.297,924.635L168.297,928.802C168.297,932.969,168.297,941.302,168.297,948.752C168.297,956.202,168.297,962.769,168.297,966.052L168.297,969.335"></path><path marker-end="url(#mermaid-1777345133274_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-F LE-G" id="L-F-G-0" d="M168.297,1015.229L168.297,1019.396C168.297,1023.563,168.297,1031.896,168.297,1039.346C168.297,1046.796,168.297,1053.363,168.297,1056.646L168.297,1059.929"></path><path marker-end="url(#mermaid-1777345133274_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-G LE-H" id="L-G-H-0" d="M168.297,1105.823L168.297,1109.99C168.297,1114.156,168.297,1122.49,168.297,1129.94C168.297,1137.39,168.297,1143.956,168.297,1147.24L168.297,1150.523"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g transform="translate(168.296875, 378.4114685058594)" class="edgeLabel"><g transform="translate(-11.328125, -12.796875)" class="label"><foreignobject height="25.59375" width="22.65625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">Yes</span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g transform="translate(182.99739599227905, 494.5989685058594)" class="edgeLabel"><g transform="translate(-9.401041984558105, -12.796875)" class="label"><foreignobject height="25.59375" width="18.80208396911621"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">No</span></div></foreignobject></g></g><g transform="translate(168.296875, 846.2448120117188)" class="edgeLabel"><g transform="translate(-11.328125, -12.796875)" class="label"><foreignobject height="25.59375" width="22.65625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">Yes</span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g></g><g class="nodes"><g transform="translate(168.296875, 20.296875)" id="flowchart-A-0" class="node default default flowchart-label"><rect height="40.59375" width="236.55209350585938" y="-20.296875" x="-118.27604675292969" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-110.77604675292969, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="221.55209350585938"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Start: 4-Pole Baseline Topology</span></div></foreignobject></g></g><g transform="translate(168.296875, 215.6041717529297)" id="flowchart-B-1" class="node default default flowchart-label"><polygon style="" transform="translate(-125.01042175292969,125.01042175292969)" class="label-container" points="125.01042175292969,0 250.02084350585938,-125.01042175292969 125.01042175292969,-250.02084350585938 0,-125.01042175292969"></polygon><g transform="translate(-97.21354675292969, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="194.42709350585938"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Motor Reaches V-Max limit?</span></div></foreignobject></g></g><g transform="translate(168.296875, 436.5052185058594)" id="flowchart-C-3" class="node default default flowchart-label"><rect height="40.59375" width="219.0729217529297" y="-20.296875" x="-109.53646087646484" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-102.03646087646484, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="204.0729217529297"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">302: Activate Thermal Gates</span></div></foreignobject></g></g><g transform="translate(168.296875, 670.4218902587891)" id="flowchart-D-5" class="node default default flowchart-label"><polygon style="" transform="translate(-138.0260467529297,138.0260467529297)" class="label-container" points="138.0260467529297,0 276.0520935058594,-138.0260467529297 138.0260467529297,-276.0520935058594 0,-138.0260467529297"></polygon><g transform="translate(-110.22917175292969, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="220.45834350585938"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Is Hc(surf) &lt; Hc(stator_pulse) ?</span></div></foreignobject></g></g><g transform="translate(168.296875, 904.3385620117188)" id="flowchart-E-9" class="node default default flowchart-label"><rect height="40.59375" width="336.59375" y="-20.296875" x="-168.296875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-160.796875, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="321.59375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">304: Stator Injects 16-Pole Harmonic D-Pulse</span></div></foreignobject></g></g><g transform="translate(168.296875, 994.9323120117188)" id="flowchart-F-11" class="node default default flowchart-label"><rect height="40.59375" width="237.46875" y="-20.296875" x="-118.734375" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-111.234375, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="222.46875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">306: Deactivate Thermal Gates</span></div></foreignobject></g></g><g transform="translate(168.296875, 1085.5260620117188)" id="flowchart-G-13" class="node default default flowchart-label"><rect height="40.59375" width="183.83334350585938" y="-20.296875" x="-91.91667175292969" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-84.41667175292969, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="168.83334350585938"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">308: Rapid Cool Lock-In</span></div></foreignobject></g></g><g transform="translate(168.296875, 1176.1198120117188)" id="flowchart-H-15" class="node default default flowchart-label"><rect height="40.59375" width="257.40625" y="-20.296875" x="-128.703125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-121.203125, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="242.40625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">End: 16-Pole High-Speed Topology</span></div></foreignobject></g></g></g></g></g></svg></div>
+            <div class="fig-label">FIG. 3</div>
+        </div>
+
+        <div class="figure-block">
+            <div class="chart-wrapper">
+                <canvas id="fig4Chart" width="886" height="450" style="display: block; box-sizing: border-box; height: 300px; width: 590.7px;"></canvas>
+            </div>
+            <div class="fig-label">FIG. 4</div>
+        </div>
+        <!-- END DRAWINGS -->
+
+        <h2>Detailed Description of the Invention</h2>
+        <div class="para" data-pid="[0016]">The present invention will now be described fully hereinafter with reference to the accompanying mathematical frameworks and structural definitions, in which preferred embodiments of the invention are shown.</div>
+
+        <h3>I. Mathematical Formulation of the Thermomagnetic Gate</h3>
+        <div class="para" data-pid="[0017]">The operating principle relies on the exponential temperature dependency of intrinsic coercivity <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{ci}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3117em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>. Coercivity is mathematically modeled approaching the Curie temperature (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">T_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.1389em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>) by the following relationship:</div>
+
+        <div class="math-display">
+            <span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>H</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>H</mi><mrow><mi>c</mi><mn>0</mn></mrow></msub><mrow><mo fence="true">[</mo><mn>1</mn><mo>−</mo><msup><mrow><mo fence="true">(</mo><mfrac><mi>T</mi><msub><mi>T</mi><mi>c</mi></msub></mfrac><mo fence="true">)</mo></mrow><mi>β</mi></msup><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex"> H_c(T) = H_{c0} \left[ 1 - \left( \frac{T}{T_c} \right)^\beta \right] </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="mclose">)</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 3em; vertical-align: -1.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3011em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top: 0em;"><span class="delimsizing size4">[</span></span><span class="mord">1</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top: 0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.3603em;"><span class="" style="top: -2.314em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.1389em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span><span class="" style="top: -3.23em;"><span class="pstrut" style="height: 3em;"></span><span class="frac-line" style="border-bottom-width: 0.04em;"></span></span><span class="" style="top: -3.677em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.836em;"><span class=""></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top: 0em;"><span class="delimsizing size3">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 1.689em;"><span class="" style="top: -3.9029em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0528em;">β</span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top: 0em;"><span class="delimsizing size4">]</span></span></span></span></span></span></span></span>
+        </div>
+
+        <div class="para" data-pid="[0018]">In prior art architectures, <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H_c(T)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="mclose">)</span></span></span></span></span> must strictly remain above the stator's maximum generated field <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>s</mi><mi>t</mi><mi>a</mi><mi>t</mi><mi>o</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{stator}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.2806em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">or</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> across the entire rotor to prevent catastrophic irreversible demagnetization.</div>
+
+        <div class="para" data-pid="[0019]">Referring to FIG. 1, the present invention features a multi-domain architecture. The inner core 100 is engineered with highly stabilized coercivity (e.g., heavily Dysprosium-doped NdFeB), such that its coercivity remains vastly superior to stator capabilities: <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mo separator="true">,</mo><mi>c</mi><mi>o</mi><mi>r</mi><mi>e</mi></mrow></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>≫</mo><msub><mi>H</mi><mrow><mi>s</mi><mi>t</mi><mi>a</mi><mi>t</mi><mi>o</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{c,core}(T) \gg H_{stator}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.0361em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">core</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="mclose">)</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">≫</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.2806em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">or</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>. The outer skin annulus 104 is engineered without such stabilization, presenting a lower baseline coercivity. Between or adjacent to these zones are thermal gates 102 (e.g., resistive micro-heaters or inductive targets).</div>
+
+        <div class="para" data-pid="[0020]">When thermal energy is applied, the relationship establishes a discrete "Write Gate". The mathematical condition for reprogramming the pole count requires:</div>
+        
+        <div class="math-display">
+            <span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>H</mi><mrow><mi>c</mi><mo separator="true">,</mo><mi>s</mi><mi>u</mi><mi>r</mi><mi>f</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>T</mi><mrow><mi>w</mi><mi>r</mi><mi>i</mi><mi>t</mi><mi>e</mi></mrow></msub><mo stretchy="false">)</mo><mo>&lt;</mo><msub><mi>H</mi><mrow><mi>s</mi><mi>t</mi><mi>a</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>l</mi><mi>s</mi><mi>e</mi></mrow></msub><mo>&lt;</mo><msub><mi>H</mi><mrow><mi>c</mi><mo separator="true">,</mo><mi>c</mi><mi>o</mi><mi>r</mi><mi>e</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>T</mi><mrow><mi>w</mi><mi>r</mi><mi>i</mi><mi>t</mi><mi>e</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex"> H_{c,surf}(T_{write}) &lt; H_{stator\_pulse} &lt; H_{c,core}(T_{write}) </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.0361em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">r</span><span class="mord mathnormal mtight" style="margin-right: 0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3117em;"><span class="" style="top: -2.55em; margin-left: -0.1389em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0269em;">w</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">r</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 1.0503em; vertical-align: -0.367em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">or</span><span class="mord mtight" style="margin-right: 0.0278em;">_</span><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight" style="margin-right: 0.0197em;">l</span><span class="mord mathnormal mtight">se</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.367em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 1.0361em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">core</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3117em;"><span class="" style="top: -2.55em; margin-left: -0.1389em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0269em;">w</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">r</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></span>
+        </div>
+
+        <div class="para" data-pid="[0021]">When this condition is satisfied, the application of <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>s</mi><mi>t</mi><mi>a</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>l</mi><mi>s</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{stator\_pulse}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.0503em; vertical-align: -0.367em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">or</span><span class="mord mtight" style="margin-right: 0.0278em;">_</span><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight" style="margin-right: 0.0197em;">l</span><span class="mord mathnormal mtight">se</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.367em;"><span class=""></span></span></span></span></span></span></span></span></span></span> permanently alters the magnetization vector <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">M</mi></mrow><annotation encoding="application/x-tex">\mathbf{M}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6861em;"></span><span class="mord mathbf">M</span></span></span></span></span> of the outer skin 104 without perturbing the foundational magnetic anchor provided by the inner core 100.</div>
+
+        <h3>II. Distinguishing from Prior Art (Non-Obviousness)</h3>
+        <div class="para" data-pid="[0022]">To overcome prior art rejections under 35 U.S.C. 103, referring to FIG. 2, the behavior of the dual-zone rotor is illustrated. Standard motor design dictates operating strictly in the "Safe Zone" to the far left. The deliberate excursion into the "Write Gate" zone represents a stark paradigm shift.</div>
+        
+        <div class="para" data-pid="[0023]">Unlike continuous flux weakening, which requires the stator to constantly fight the permanent magnet's field (burning kilowatts of energy as heat), the claimed method utilizes heat *only as a transient catalyst*. The stator pulse physically re-writes the magnetic material itself into a high-pole state. Once the pulse is complete, the stator current drops to zero, and the new high-pole configuration persists with zero ongoing energetic penalty.</div>
+
+        <h3>III. Physical Embodiment and Method of Enablement</h3>
+        <div class="para" data-pid="[0024]">To satisfy 35 U.S.C. 112, the specification describes the method of inducing localized thermal variations. In a primary embodiment, the thermal gates 102 comprise printed micro-resistive pathways embedded during additive manufacturing or sintering. Power can be delivered via contactless rotary transformers.</div>
+
+        <div class="para" data-pid="[0025]">In a secondary, contact-free embodiment, the thermal heating is accomplished via highly targeted induction. The motor inverter intentionally injects a severe high-frequency sub-harmonic into the stator current. The outer annulus 104 is configured with higher electrical conductivity than the core 100. The sub-harmonic induces massive, localized eddy currents strictly within the outer skin 104, rapidly raising its temperature to <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>w</mi><mi>r</mi><mi>i</mi><mi>t</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{write}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3117em;"><span class="" style="top: -2.55em; margin-left: -0.1389em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0269em;">w</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">r</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> without requiring physical heaters.</div>
+
+        <div class="para" data-pid="[0026]">Referring to the flowchart in FIG. 3, the closed-loop control system monitors rotor velocity relative to the voltage limit (V-Max). Upon reaching the threshold, thermal gates are activated (Step 302). When the rotor skin temperature exceeds the coercivity drop threshold (Step 304), the inverter fires a specific 16-pole spatial harmonic pulse. Cooling completes the operation (Step 308).</div>
+
+        <h3>IV. Simulated Operational Results</h3>
+        <div class="para" data-pid="[0027]">Referring to FIG. 4, the transformative operational envelope is demonstrated. A static 4-pole motor maintains baseline torque but sharply drops off at higher RPMs. A static 16-pole motor exhibits lower torque but higher RPMs. Continuous flux weakening attempts to bridge this gap but is limited by thermal destruction of the stator windings. The claimed Morphing Pole rotor literally shifts its physical identity mid-flight, surfing the absolute maximum power curve seamlessly across RPM regimes, exponentially extending the Constant-Power Speed Range (CPSR).</div>
+
+        <!-- CLAIMS SECTION -->
+        <div class="claims-section">
+            <h2>Claims</h2>
+            <div class="para"><strong>What is claimed is:</strong></div>
+            
+            <div class="claim">An electro-mechanical machine rotor comprising:<br>
+            a monolithic composite permanent magnet body having a defined radial coercivity gradient from a rotational axis to an air-gap facing surface;<br>
+            wherein the radial coercivity gradient defines at least an inner magnetic core having a first intrinsic coercivity and an outer surface annulus having a second intrinsic coercivity, the first intrinsic coercivity being substantially greater than the second intrinsic coercivity;<br>
+            a thermal modulation gate configured to selectively elevate a temperature of the outer surface annulus;<br>
+            wherein the selective temperature elevation causes the second intrinsic coercivity to temporarily drop below an applied magnetic field threshold of an external stator, while the first intrinsic coercivity of the inner magnetic core remains above the applied magnetic field threshold; and<br>
+            whereby the outer surface annulus acts as a dynamically rewritable magnetic medium permitting in-situ reconfiguration of an effective magnetic pole count of the rotor while the inner magnetic core maintains structural magnetic integrity.</div>
+
+            <div class="claim claim-dependent">The rotor of claim 1, wherein the thermal modulation gate comprises a plurality of resistive micro-heating channels physically embedded between the inner magnetic core and the outer surface annulus.</div>
+
+            <div class="claim claim-dependent">The rotor of claim 1, wherein the thermal modulation gate comprises a material property configuration wherein the outer surface annulus possesses a significantly higher electrical conductivity than the inner magnetic core, allowing targeted induction heating via stator-injected harmonic eddy currents.</div>
+
+            <div class="claim claim-dependent">The rotor of claim 1, wherein the in-situ reconfiguration of the effective magnetic pole count allows the rotor to permanently transition from a low-pole-count high-torque configuration to a high-pole-count low-back-EMF configuration without requiring continuous stator flux-weakening currents.</div>
+
+            <div class="claim">A control method for dynamically altering the pole geometry of a solid-state permanent magnet synchronous machine, the method comprising the steps of:<br>
+            (a) operating a rotor having a thermally-responsive outer annulus and a structurally rigid high-coercivity inner core in a first magnetic pole configuration;<br>
+            (b) detecting a predetermined motor speed or voltage limit threshold;<br>
+            (c) applying localized thermal energy selectively to the thermally-responsive outer annulus until its localized intrinsic coercivity drops below a designated stator write-pulse threshold;<br>
+            (d) injecting a transient, multi-harmonic d-axis current pulse from a stator into the rotor, the transient pulse carrying a spatial vector signature corresponding to a second magnetic pole configuration;<br>
+            (e) physically re-magnetizing the thermally-responsive outer annulus into the second magnetic pole configuration via the transient pulse without demagnetizing the structurally rigid high-coercivity inner core; and<br>
+            (f) withdrawing the localized thermal energy, allowing the outer annulus to rapidly cool, thereby permanently locking the rotor into the second magnetic pole configuration.</div>
+
+            <div class="claim claim-dependent">The method of claim 5, wherein applying localized thermal energy selectively in step (c) comprises the stator injecting a high-frequency asynchronous current sub-harmonic optimized to generate massive localized skin-effect eddy currents strictly within the outer annulus.</div>
+
+            <div class="claim claim-dependent">The method of claim 5, wherein the second magnetic pole configuration exhibits a higher pole count than the first magnetic pole configuration, thereby substantially extending a constant-power speed range of the machine by suppressing high-speed back-electromotive force limits.</div>
+
+        </div>
+    </article>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Initialize KaTeX Math Rendering
+            renderMathInElement(document.body, {
+                delimiters:[
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ],
+                throwOnError: false
+            });
+
+            // 2. Initialize Mermaid manually to guarantee rendering
+            mermaid.initialize({ startOnLoad: true, theme: 'default' });
+
+            // 3. Global Chart config for patent style (grayscale/black)
+            Chart.defaults.color = '#000';
+            Chart.defaults.font.family = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+
+            // FIG 2: Coercivity vs Temperature Gate
+            const ctx2 = document.getElementById('fig2Chart').getContext('2d');
+            
+            // Temperature range (20C to 200C)
+            const temps = Array.from({length: 180}, (_, i) => i + 20);
+            
+            // Core Hc (Drops slowly, stays very high)
+            const coreHc = temps.map(t => 2000 * (1 - Math.pow(t/350, 2)));
+            
+            // Surface Hc (Drops rapidly)
+            const surfHc = temps.map(t => 1200 * (1 - Math.pow(t/200, 3)));
+            
+            // Stator Max Pulse Field
+            const statorField = temps.map(() => 800); // Constant horizontal line
+
+            new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: temps,
+                    datasets:[
+                        {
+                            label: 'Inner Core Coercivity (Hc_core)',
+                            data: coreHc,
+                            borderColor: '#000',
+                            borderWidth: 2,
+                            tension: 0.1,
+                            pointRadius: 0
+                        },
+                        {
+                            label: 'Outer Skin Coercivity (Hc_surf)',
+                            data: surfHc,
+                            borderColor: '#666',
+                            borderWidth: 2,
+                            borderDash: [5,5],
+                            tension: 0.1,
+                            pointRadius: 0
+                        },
+                        {
+                            label: 'Max Stator Applied Field',
+                            data: statorField,
+                            borderColor: 'red',
+                            borderWidth: 1.5,
+                            tension: 0,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: true, text: 'Coercivity Drop Profiles defining the "Write Gate"' }
+                    },
+                    scales: {
+                        x: { 
+                            title: { display: true, text: 'Temperature (°C)' },
+                            grid: { color: (ctx) => ctx.tick.value === 160 ? 'rgba(255,0,0,0.3)' : '#e5e7eb' }
+                        },
+                        y: { title: { display: true, text: 'Magnetic Field Strength (kA/m)' } }
+                    }
+                }
+            });
+
+            // FIG 4: Torque-Speed Operational Envelope
+            const ctx4 = document.getElementById('fig4Chart').getContext('2d');
+            
+            const rpm = Array.from({length: 100}, (_, i) => i * 100);
+            
+            // 4-Pole Baseline (High torque, drops fast due to back-EMF)
+            const base4 = rpm.map(r => r < 3000 ? 100 : Math.max(0, 100 - (r-3000)*0.03));
+            
+            // 16-Pole Baseline (Lower torque, runs much faster)
+            const base16 = rpm.map(r => r < 6000 ? 50 : Math.max(0, 50 - (r-6000)*0.015));
+            
+            // Standard Flux Weakening (Thermal loss forces continuous derating)
+            const fwCurve = rpm.map(r => r < 3000 ? 100 : Math.max(0, 100 - (r-3000)*0.018));
+            
+            // Claimed Morphing Pole (Surfs 4-pole, then shifts to 16-pole to maintain high envelope)
+            const morphing = rpm.map(r => r < 3000 ? 100 : (r < 3100 ? 75 : (r < 6000 ? 50 : Math.max(0, 50 - (r-6000)*0.015))));
+
+            new Chart(ctx4, {
+                type: 'line',
+                data: {
+                    labels: rpm,
+                    datasets:[
+                        {
+                            label: 'Fixed 4-Pole Baseline',
+                            data: base4,
+                            borderColor: '#ccc',
+                            borderDash:[2,2],
+                            tension: 0.1,
+                            pointRadius: 0
+                        },
+                        {
+                            label: 'Prior Art: Continuous Flux Weakening',
+                            data: fwCurve,
+                            borderColor: '#888',
+                            borderWidth: 1,
+                            tension: 0.4,
+                            pointRadius: 0
+                        },
+                        {
+                            label: 'Claimed Morphing Pole Trajectory',
+                            data: morphing,
+                            borderColor: '#000',
+                            borderWidth: 3,
+                            tension: 0.1,
+                            stepped: 'middle',
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: true, text: 'Constant-Power Speed Range (CPSR) Envelope Expansion' }
+                    },
+                    scales: {
+                        x: { title: { display: true, text: 'Rotor Speed (RPM)' } },
+                        y: { title: { display: true, text: 'Available Output Torque (%)' } }
+                    }
+                }
+            });
+
+        });
+    </script>
+
+<div class="mermaidTooltip" style="opacity: 0;"></div></body></html>

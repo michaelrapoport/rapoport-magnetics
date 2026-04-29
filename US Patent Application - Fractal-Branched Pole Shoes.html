@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Users/mikea/Downloads/ai_studio_code%20(23).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Patent Application - Fractal-Branched Pole Shoes</title>
+
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="./US Patent Application - Fractal-Branched Pole Shoes_files/katex.min.css">
+    <script defer="" src="./US Patent Application - Fractal-Branched Pole Shoes_files/katex.min.js.download"></script>
+    <script defer="" src="./US Patent Application - Fractal-Branched Pole Shoes_files/auto-render.min.js.download"></script>
+
+    <!-- Chart.js for comparative non-obviousness graphs -->
+    <script src="./US Patent Application - Fractal-Branched Pole Shoes_files/chart.js.download"></script>
+
+    <!-- Mermaid.js for enablement flowcharts -->
+    <script src="./US Patent Application - Fractal-Branched Pole Shoes_files/mermaid.min.js.download"></script>
+
+    <style>
+        /* CSS4 Features: Custom Properties, Nesting, Clamp */
+        :root {
+            --bg-body: #e5e7eb;
+            --bg-paper: #ffffff;
+            --text-main: #000000;
+            --text-muted: #374151;
+            --font-patent: "Times New Roman", Times, serif;
+            --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --ink: #000000;
+            --page-width: 8.5in;
+            --page-padding: 1in;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-patent);
+            font-size: 12pt;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        /* Patent Document Wrapper */
+        .patent-doc {
+            background-color: var(--bg-paper);
+            width: 100%;
+            max-width: var(--page-width);
+            padding: clamp(1rem, 5vw, var(--page-padding));
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            counter-reset: claim-counter;
+        }
+
+        /* USPTO Header Styles */
+        .uspto-header {
+            text-align: center;
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+
+            h1 { font-size: 18pt; text-transform: uppercase; margin-bottom: 0.5rem; }
+            .meta-grid {
+                display: grid;
+                grid-template-columns: 150px 1fr;
+                text-align: left;
+                font-family: var(--font-sans);
+                font-size: 10pt;
+                gap: 0.25rem;
+            }
+        }
+
+        /* Section Headers */
+        h2 {
+            font-size: 14pt;
+            text-align: center;
+            text-transform: uppercase;
+            margin: 2rem 0 1rem 0;
+        }
+
+        h3 {
+            font-size: 12pt;
+            font-style: italic;
+            margin: 1.5rem 0 0.5rem 0;
+            text-decoration: underline;
+        }
+
+        /* Numbered Paragraphs */
+        .para {
+            text-indent: 0.5in;
+            margin-bottom: 0.5rem;
+            text-align: justify;
+        }
+        
+        .para::before {
+            content: attr(data-pid) " ";
+            font-weight: bold;
+            font-family: var(--font-sans);
+            margin-left: -0.5in;
+        }
+
+        /* Claims */
+        .claims-section {
+            margin-top: 3rem;
+            border-top: 1px solid var(--ink);
+            padding-top: 1rem;
+        }
+        .claim {
+            margin-bottom: 1rem;
+            text-align: justify;
+            counter-increment: claim-counter;
+        }
+        .claim::before {
+            content: counter(claim-counter) ". ";
+            font-weight: bold;
+        }
+        .claim-dependent {
+            padding-left: 0.5in;
+        }
+
+        /* Technical Drawings & Visuals */
+        .figure-block {
+            margin: 3rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid #ccc;
+            padding: 1rem;
+            page-break-inside: avoid;
+        }
+
+        .fig-label {
+            font-family: var(--font-sans);
+            font-weight: bold;
+            font-size: 14pt;
+            margin-top: 1rem;
+        }
+
+        .chart-wrapper {
+            width: 100%;
+            height: 300px;
+            max-width: 600px;
+        }
+
+        .svg-wrapper {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        svg.patent-drawing {
+            width: 100%;
+            height: auto;
+            stroke: var(--ink);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        /* Math Block */
+        .math-display {
+            overflow-x: auto;
+            margin: 1rem 0;
+            display: flex;
+            justify-content: center;
+            font-size: 13pt;
+        }
+
+        @media print {
+            body { background: none; padding: 0; }
+            .patent-doc { box-shadow: none; border: none; max-width: 100%; }
+            .figure-block { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <article class="patent-doc">
+        
+        <header class="uspto-header">
+            <h1>United States Patent Application</h1>
+            <div class="meta-grid">
+                <strong>Title:</strong>
+                <span>FRACTAL-BRANCHED MAGNETIC POLE SHOES FOR HIGH-ORDER SPATIAL HARMONIC MULTIPLICATION AND TORQUE DENSITY ENHANCEMENT</span>
+                
+                <strong>Inventor(s):</strong>
+                <span>Michael Rapoport</span>
+                
+                <strong>Assignee:</strong>
+                <span>Polaritronics, Inc.</span>
+                
+                <strong>App. Number:</strong>
+                <span>TBD (Draft)</span>
+            </div>
+        </header>
+
+        <h2>Abstract of the Disclosure</h2>
+        <div class="para" data-pid="[0001]">A high-torque-density electric machine comprising a permanent magnet rotor utilizing self-similar fractal geometries to overcome physical diametrical pole-count limits. The rotor features magnetic pole shoes having an air-gap facing surface patterned as a fractal branching structure (e.g., a Koch or dendritic curve), characterized by a non-integer fractal dimension between 1 and 2. This structure exponentially multiplies the effective magnetic boundary length within a constrained rotor diameter, intentionally inducing massive, highly localized spatial harmonics into the air gap. The stator comprises concentrated windings configured with a winding factor specifically targeting a high-order spatial harmonic (such as the 5th or 7th harmonic) generated by the fractal boundary. By intentionally amplifying and harvesting torque from high-order spatial frequencies, the machine achieves the low-speed smoothness and high torque density of a massive direct-drive multi-pole motor, but within the volumetric packaging and mechanical rotor constraints of a high-speed drone motor. Enablement is provided via multi-material additive manufacturing.</div>
+
+        <h2>Cross-Reference to Related Applications</h2>
+        <div class="para" data-pid="[0002]">Not Applicable.</div>
+
+        <h2>Background of the Invention</h2>
+        
+        <h3>1. Field of the Invention</h3>
+        <div class="para" data-pid="[0003]">The present invention relates generally to permanent magnet synchronous machines (PMSMs) and brushless direct current (BLDC) motors used in aerospace, robotics, and vehicular traction. More specifically, the invention relates to the topographical structuring of permanent magnet pole faces to modulate the spatial harmonic spectrum of the air-gap magnetic field.</div>
+
+        <h3>2. Description of the Related Art</h3>
+        <div class="para" data-pid="[0004]">In conventional electric machine design, the fundamental torque density of a motor is heavily constrained by the surface area of the rotor facing the air gap. To increase torque at a given speed without increasing the motor's axial length or outer diameter, designers typically increase the magnetic pole count. However, as the physical diameter of a rotor is constrained (such as in aerospace drone applications), placing more discrete magnetic poles on the surface causes the poles to become exceedingly narrow. When adjacent permanent magnets are placed too close together, severe flux leakage occurs between adjacent poles, causing the effective magnetic flux crossing the air gap to plummet. This establishes a hard physical asymptote for torque density in compact machines.</div>
+
+        <div class="para" data-pid="[0005]">Furthermore, conventional motor engineering universally teaches that spatial harmonics (frequencies in the magnetic field higher than the fundamental pole frequency) are detrimental. Prior art dictates the use of "pole shaping"—such as bread-loafing, chamfering, or eccentric air-gap profiling (e.g., U.S. Pat. No. 8,242,662)—to aggressively smooth the magnetic flux into a pure, fundamental sine wave. The established paradigm views spatial harmonics as a primary source of torque ripple, acoustic noise, and eddy current core losses, and thus mandates their suppression.</div>
+
+        <div class="para" data-pid="[0006]">To overcome obviousness (35 U.S.C. 103) relative to "pole shaping": The prior art unanimously teaches away from the present invention. Standard pole shaping seeks to *minimize* boundary complexity to *suppress* spatial harmonics. The present invention deliberately *maximizes* boundary complexity using non-integer mathematical fractal dimensions to *intentionally induce and amplify* massive high-order spatial harmonics. Instead of rejecting these harmonics, the present invention redesigns the stator winding function to specifically harvest torque from them. By doing so, the invention extracts the equivalent torque of a massive, high-pole-count machine without physically running out of circumferential real estate on a small-diameter rotor.</div>
+
+        <h2>Summary of the Invention</h2>
+        <div class="para" data-pid="[0007]">The present invention overcomes the diametrical constraints of conventional PMSMs by providing a rotor pole shoe architecture defining a self-similar fractal geometry, acting as a "Surface Area Multiplier."</div>
+
+        <div class="para" data-pid="[0008]">In a preferred embodiment, each magnetic pole on the rotor does not possess a smooth, continuous convex surface facing the air gap. Instead, the pole face is patterned into a fractal branching structure (such as a dendritic tree or Koch curve). The "trunks" of this structure comprise high-coercivity (<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">H_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.0813em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>) permanent magnet material, while the interstitial spaces (the "voids" between branches) are filled with a lower-coercivity material, a non-magnetic structural binder, or oppositely aligned magnetic material.</div>
+
+        <div class="para" data-pid="[0009]">Mathematically, this fractal boundary geometry causes the perimeter length of the magnetic interaction zone to scale exponentially, yielding an effective magnetic boundary length that vastly exceeds the linear circumference of the rotor. This hyper-complex boundary generates intense localized spatial magnetic gradients along the air gap, shifting the bulk of the back-EMF energy from the 1st fundamental spatial frequency into the 5th, 7th, or 9th spatial harmonics.</div>
+
+        <div class="para" data-pid="[0010]">The stator surrounding this rotor comprises concentrated windings having a winding factor intentionally mismatched to the fundamental rotor frequency, but perfectly synchronized to couple constructively with a targeted high-order spatial harmonic (e.g., <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">k=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">5</span></span></span></span></span>). The resulting electromechanical interaction yields an ultra-compact, high-pole-count performance from a physically small rotor, bypassing flux-leakage limitations.</div>
+
+        <div class="para" data-pid="[0011]">To satisfy enablement (35 U.S.C. 112), the physical realization of sub-millimeter fractal geometries is accomplished via multi-material additive manufacturing, wherein a highly rigid non-magnetic matrix encapsulates the delicate high-coercivity fractal branches, preventing structural fragmentation under intense centrifugal loads.</div>
+
+        <h2>Brief Description of the Drawings</h2>
+        <div class="para" data-pid="[0012]"><strong>FIG. 1</strong> is a highly stylized isometric schematic view of a singular fractal-branched pole shoe, illustrating the fractal dendritic geometry multiplying the air-gap interaction boundary.</div>
+        <div class="para" data-pid="[0013]"><strong>FIG. 2</strong> is an analytical radar chart demonstrating the intentional amplification of high-order spatial harmonics compared to a traditional surface permanent magnet (SPM).</div>
+        <div class="para" data-pid="[0014]"><strong>FIG. 3</strong> is a flowchart indicating the multi-material additive manufacturing process and stator winding pairing required to enable the fractal torque extraction.</div>
+        <div class="para" data-pid="[0015]"><strong>FIG. 4</strong> is a simulated operational chart demonstrating the ability of the fractal architecture to overcome the physical torque asymptote inherent in small-diameter rotors.</div>
+
+        <!-- DRAWINGS SECTION INTEGRATED -->
+        <div class="figure-block">
+            <div class="svg-wrapper">
+                <!-- SVG Isometric Representation of Fractal Pole Shoe -->
+                <svg class="patent-drawing" viewBox="-150 -100 300 250" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Base Rotor Arc Segment -->
+                    <g transform="matrix(0.866, 0.5, -0.866, 0.5, 0, 0)">
+                        <!-- Structural Substrate -->
+                        <path d="M-60,40 L60,40 C70,0 70,-40 60,-80 L-60,-80 C-50,-40 -50,0 -60,40 Z" fill="rgba(0,0,0,0.05)" stroke-width="1" stroke-dasharray="2,2"></path>
+                        
+                        <!-- High Hc Fractal "Tree" / Dendrite -->
+                        <!-- Main Trunk -->
+                        <line x1="0" y1="-80" x2="0" y2="-20" stroke-width="6"></line>
+                        <!-- First Branches -->
+                        <line x1="0" y1="-20" x2="-30" y2="10" stroke-width="4"></line>
+                        <line x1="0" y1="-20" x2="30" y2="10" stroke-width="4"></line>
+                        <!-- Second Branches -->
+                        <line x1="-30" y1="10" x2="-50" y2="30" stroke-width="2"></line>
+                        <line x1="-30" y1="10" x2="-10" y2="40" stroke-width="2"></line>
+                        <line x1="30" y1="10" x2="10" y2="40" stroke-width="2"></line>
+                        <line x1="30" y1="10" x2="50" y2="30" stroke-width="2"></line>
+                        <!-- Third Branches (Fine detail toward air gap) -->
+                        <line x1="-50" y1="30" x2="-60" y2="40" stroke-width="1"></line>
+                        <line x1="-50" y1="30" x2="-40" y2="45" stroke-width="1"></line>
+                        <line x1="-10" y1="40" x2="-20" y2="55" stroke-width="1"></line>
+                        <line x1="-10" y1="40" x2="0" y2="60" stroke-width="1"></line>
+                        
+                        <line x1="10" y1="40" x2="0" y2="60" stroke-width="1"></line>
+                        <line x1="10" y1="40" x2="20" y2="55" stroke-width="1"></line>
+                        <line x1="50" y1="30" x2="40" y2="45" stroke-width="1"></line>
+                        <line x1="50" y1="30" x2="60" y2="40" stroke-width="1"></line>
+                    </g>
+                    
+                    <!-- Labels -->
+                    <line x1="20" y1="-10" x2="80" y2="-30" stroke-width="1"></line>
+                    <text x="85" y="-30" font-family="sans-serif" font-size="12" stroke="none" fill="#000">100 (Fractal Magnet)</text>
+                    
+                    <line x1="-40" y1="40" x2="-90" y2="60" stroke-width="1"></line>
+                    <text x="-160" y="65" font-family="sans-serif" font-size="12" stroke="none" fill="#000">102 (Air Gap Matrix)</text>
+                    
+                    <line x1="40" y1="40" x2="90" y2="60" stroke-width="1"></line>
+                    <text x="95" y="65" font-family="sans-serif" font-size="12" stroke="none" fill="#000">104 (Fractal Boundary)</text>
+                </svg>
+            </div>
+            <div class="fig-label">FIG. 1</div>
+        </div>
+
+        <div class="figure-block">
+            <div class="chart-wrapper">
+                <canvas id="fig2Chart" width="886" height="450" style="display: block; box-sizing: border-box; height: 300px; width: 590.7px;"></canvas>
+            </div>
+            <div class="fig-label">FIG. 2</div>
+        </div>
+
+        <div class="figure-block" style="width: 100%;">
+            <div class="mermaid" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="-7.9999847412109375 -8 456.51043701171875 781.34375" style="max-width: 456.51043701171875px;" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid-1777345507641"><style>#mermaid-1777345507641{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}#mermaid-1777345507641 .error-icon{fill:#552222;}#mermaid-1777345507641 .error-text{fill:#552222;stroke:#552222;}#mermaid-1777345507641 .edge-thickness-normal{stroke-width:2px;}#mermaid-1777345507641 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1777345507641 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1777345507641 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1777345507641 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1777345507641 .marker{fill:#333333;stroke:#333333;}#mermaid-1777345507641 .marker.cross{stroke:#333333;}#mermaid-1777345507641 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1777345507641 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#mermaid-1777345507641 .cluster-label text{fill:#333;}#mermaid-1777345507641 .cluster-label span,#mermaid-1777345507641 p{color:#333;}#mermaid-1777345507641 .label text,#mermaid-1777345507641 span,#mermaid-1777345507641 p{fill:#333;color:#333;}#mermaid-1777345507641 .node rect,#mermaid-1777345507641 .node circle,#mermaid-1777345507641 .node ellipse,#mermaid-1777345507641 .node polygon,#mermaid-1777345507641 .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#mermaid-1777345507641 .flowchart-label text{text-anchor:middle;}#mermaid-1777345507641 .node .label{text-align:center;}#mermaid-1777345507641 .node.clickable{cursor:pointer;}#mermaid-1777345507641 .arrowheadPath{fill:#333333;}#mermaid-1777345507641 .edgePath .path{stroke:#333333;stroke-width:2.0px;}#mermaid-1777345507641 .flowchart-link{stroke:#333333;fill:none;}#mermaid-1777345507641 .edgeLabel{background-color:#e8e8e8;text-align:center;}#mermaid-1777345507641 .edgeLabel rect{opacity:0.5;background-color:#e8e8e8;fill:#e8e8e8;}#mermaid-1777345507641 .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#mermaid-1777345507641 .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#mermaid-1777345507641 .cluster text{fill:#333;}#mermaid-1777345507641 .cluster span,#mermaid-1777345507641 p{color:#333;}#mermaid-1777345507641 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1777345507641 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#mermaid-1777345507641 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="6" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1777345507641_flowchart-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1777345507641_flowchart-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1777345507641_flowchart-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1777345507641_flowchart-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart" id="mermaid-1777345507641_flowchart-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart" id="mermaid-1777345507641_flowchart-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid-1777345507641_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-A LE-B" id="L-A-B-0" d="M220.255,40.594L220.255,44.76C220.255,48.927,220.255,57.26,220.255,64.71C220.255,72.16,220.255,78.727,220.255,82.01L220.255,85.294"></path><path marker-end="url(#mermaid-1777345507641_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-B LE-C" id="L-B-C-0" d="M220.255,131.188L220.255,135.354C220.255,139.521,220.255,147.854,220.255,155.304C220.255,162.754,220.255,169.321,220.255,172.604L220.255,175.888"></path><path marker-end="url(#mermaid-1777345507641_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-C LE-D" id="L-C-D-0" d="M220.255,221.781L220.255,225.948C220.255,230.115,220.255,238.448,220.255,245.898C220.255,253.348,220.255,259.915,220.255,263.198L220.255,266.481"></path><path marker-end="url(#mermaid-1777345507641_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-D LE-E" id="L-D-E-0" d="M220.255,312.375L220.255,316.542C220.255,320.708,220.255,329.042,220.255,336.492C220.255,343.942,220.255,350.508,220.255,353.792L220.255,357.075"></path><path marker-end="url(#mermaid-1777345507641_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-E LE-F" id="L-E-F-0" d="M220.255,402.969L220.255,407.135C220.255,411.302,220.255,419.635,220.255,427.085C220.255,434.535,220.255,441.102,220.255,444.385L220.255,447.669"></path><path marker-end="url(#mermaid-1777345507641_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-F LE-G" id="L-F-G-0" d="M220.255,493.563L220.255,497.729C220.255,501.896,220.255,510.229,220.255,517.679C220.255,525.129,220.255,531.696,220.255,534.979L220.255,538.263"></path><path marker-end="url(#mermaid-1777345507641_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-G LE-H" id="L-G-H-0" d="M220.255,584.156L220.255,588.323C220.255,592.49,220.255,600.823,220.255,608.273C220.255,615.723,220.255,622.29,220.255,625.573L220.255,628.856"></path><path marker-end="url(#mermaid-1777345507641_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-H LE-I" id="L-H-I-0" d="M220.255,674.75L220.255,678.917C220.255,683.083,220.255,691.417,220.255,698.867C220.255,706.317,220.255,712.883,220.255,716.167L220.255,719.45"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignobject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g></g><g class="nodes"><g transform="translate(220.2552032470703, 20.296875)" id="flowchart-A-0" class="node default default flowchart-label"><rect height="40.59375" width="241.36459350585938" y="-20.296875" x="-120.68229675292969" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-113.18229675292969, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="226.36459350585938"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Start: Define Machine Diameter</span></div></foreignobject></g></g><g transform="translate(220.2552032470703, 110.890625)" id="flowchart-B-1" class="node default default flowchart-label"><rect height="40.59375" width="296.96875" y="-20.296875" x="-148.484375" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-140.984375, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="281.96875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Compute Max Physical Pole Count Limit</span></div></foreignobject></g></g><g transform="translate(220.2552032470703, 201.484375)" id="flowchart-C-3" class="node default flowchart-label"><rect height="40.59375" width="401.4270935058594" y="-20.296875" x="-200.7135467529297" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-193.2135467529297, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="386.4270935058594"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Generate Iterative Fractal Base Geometry (1 &lt; Df &lt; 2)</span></div></foreignobject></g></g><g transform="translate(220.2552032470703, 292.078125)" id="flowchart-D-5" class="node default default flowchart-label"><rect height="40.59375" width="317.625" y="-20.296875" x="-158.8125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-151.3125, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="302.625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Additive Mfg: Deposit High-Hc Main Trunks</span></div></foreignobject></g></g><g transform="translate(220.2552032470703, 382.671875)" id="flowchart-E-7" class="node default default flowchart-label"><rect height="40.59375" width="440.51043701171875" y="-20.296875" x="-220.25521850585938" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-212.75521850585938, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="425.51043701171875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Additive Mfg: Deposit High-Hc Secondary/Tertiary Branches</span></div></foreignobject></g></g><g transform="translate(220.2552032470703, 473.265625)" id="flowchart-F-9" class="node default default flowchart-label"><rect height="40.59375" width="409.84375" y="-20.296875" x="-204.921875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-197.421875, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="394.84375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Additive Mfg: Backfill Void Interstices with Rigid Matrix</span></div></foreignobject></g></g><g transform="translate(220.2552032470703, 563.859375)" id="flowchart-G-11" class="node default default flowchart-label"><rect height="40.59375" width="296.6458435058594" y="-20.296875" x="-148.3229217529297" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-140.8229217529297, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="281.6458435058594"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Configure Stator Winding Function N(θ)</span></div></foreignobject></g></g><g transform="translate(220.2552032470703, 654.453125)" id="flowchart-H-13" class="node default default flowchart-label"><rect height="40.59375" width="408.28125" y="-20.296875" x="-204.140625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-196.640625, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="393.28125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Target Winding Factor strictly to k-th Spatial Harmonic</span></div></foreignobject></g></g><g transform="translate(220.2552032470703, 745.046875)" id="flowchart-I-15" class="node default default flowchart-label"><rect height="40.59375" width="337.07293701171875" y="-20.296875" x="-168.53646850585938" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-161.03646850585938, -12.796875)" style="" class="label"><rect></rect><foreignobject height="25.59375" width="322.07293701171875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">End: Harmonic-Coupled High Torque Machine</span></div></foreignobject></g></g></g></g></g></svg></div>
+            <div class="fig-label">FIG. 3</div>
+        </div>
+
+        <div class="figure-block">
+            <div class="chart-wrapper">
+                <canvas id="fig4Chart" width="886" height="450" style="display: block; box-sizing: border-box; height: 300px; width: 590.7px;"></canvas>
+            </div>
+            <div class="fig-label">FIG. 4</div>
+        </div>
+        <!-- END DRAWINGS -->
+
+        <h2>Detailed Description of the Invention</h2>
+        <div class="para" data-pid="[0016]">The present invention will now be described fully hereinafter with reference to the accompanying mathematical frameworks and structural definitions, in which preferred embodiments of the invention are shown.</div>
+
+        <h3>I. Mathematical Formulation of the Fractal Boundary</h3>
+        <div class="para" data-pid="[0017]">In Euclidean geometry, the perimeter <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></span> of a standard magnetic pole shoe facing the air gap is a linear 1-dimensional arc, possessing a standard dimension <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.0278em;">D</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">1</span></span></span></span></span>. The fundamental theorem of fractal geometry permits a boundary to possess a non-integer dimension, wherein the length of the perimeter <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>ϵ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(\epsilon)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord mathnormal">L</span><span class="mopen">(</span><span class="mord mathnormal">ϵ</span><span class="mclose">)</span></span></span></span></span> measured at a resolution <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.4306em;"></span><span class="mord mathnormal">ϵ</span></span></span></span></span> scales according to the fractal dimension <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">D_f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0278em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span>, where <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><msub><mi>D</mi><mi>f</mi></msub><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1 &lt; D_f &lt; 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6835em; vertical-align: -0.0391em;"></span><span class="mord">1</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.0278em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">2</span></span></span></span></span>.</div>
+
+        <div class="math-display">
+            <span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>ϵ</mi><mo stretchy="false">)</mo><mo>∝</mo><msup><mi>ϵ</mi><mrow><mn>1</mn><mo>−</mo><msub><mi>D</mi><mi>f</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex"> L(\epsilon) \propto \epsilon^{1-D_f} </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord mathnormal">L</span><span class="mopen">(</span><span class="mord mathnormal">ϵ</span><span class="mclose">)</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.8913em;"></span><span class="mord"><span class="mord mathnormal">ϵ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8913em;"><span class="" style="top: -3.113em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mbin mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3448em;"><span class="" style="top: -2.3488em; margin-left: -0.0278em; margin-right: 0.0714em;"><span class="pstrut" style="height: 2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2901em;"><span class=""></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>
+        </div>
+
+        <div class="para" data-pid="[0018]">By defining the magnetic pole face 104 as a self-similar fractal boundary, the effective perimeter length approaching the air gap approaches infinity as the structural resolution decreases. This topographical complexity generates intense, highly localized spatial magnetic gradients.</div>
+
+        <div class="para" data-pid="[0019]">The electromechanical torque <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>e</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{em}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.1389em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> of a synchronous machine is a summation of torque produced by the fundamental field and all spatial harmonics. Let <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.625em; vertical-align: -0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> be the fundamental pole pairs, <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mrow><mi>P</mi><mi>M</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\lambda_{PM,k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9805em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: 0em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.109em;">PM</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right: 0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span> be the permanent magnet flux linkage of the <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span></span></span></span></span>-th spatial harmonic, and <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mrow><mi>q</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">i_{q,k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9456em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal">i</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: 0em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0359em;">q</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right: 0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span> be the stator quadrature current aligned with the <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span></span></span></span></span>-th spatial harmonic.</div>
+
+        <div class="math-display">
+            <span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mrow><mi>e</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>p</mi><munder><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>5</mn><mo separator="true">,</mo><mn>7</mn><mo>…</mo></mrow></munder><mi>k</mi><msub><mi>λ</mi><mrow><mi>P</mi><mi>M</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub><msub><mi>i</mi><mrow><mi>q</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex"> T_{em} = \frac{3}{2} p \sum_{k=1,3,5,7\dots} k \lambda_{PM, k} i_{q,k} </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.1389em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 2.7597em; vertical-align: -1.4382em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.3214em;"><span class="" style="top: -2.314em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord">2</span></span></span><span class="" style="top: -3.23em;"><span class="pstrut" style="height: 3em;"></span><span class="frac-line" style="border-bottom-width: 0.04em;"></span></span><span class="" style="top: -3.677em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.686em;"><span class=""></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.05em;"><span class="" style="top: -1.8479em; margin-left: 0em;"><span class="pstrut" style="height: 3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0315em;">k</span><span class="mrel mtight">=</span><span class="mord mtight">1</span><span class="mpunct mtight">,</span><span class="mord mtight">3</span><span class="mpunct mtight">,</span><span class="mord mtight">5</span><span class="mpunct mtight">,</span><span class="mord mtight">7</span><span class="minner mtight">…</span></span></span></span><span class="" style="top: -3.05em;"><span class="pstrut" style="height: 3.05em;"></span><span class=""><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 1.4382em;"><span class=""></span></span></span></span></span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: 0em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.109em;">PM</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right: 0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">i</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: 0em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0359em;">q</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right: 0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span></span></span></span></span></span>
+        </div>
+
+        <div class="para" data-pid="[0020]">Because the torque contribution of a harmonic scales linearly with the harmonic integer <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span></span></span></span></span>, inducing and coupling to a high-order harmonic yields massive multiplicative torque effects, provided the stator is purposefully wound to couple with it.</div>
+
+        <h3>II. Distinguishing from Prior Art (Non-Obviousness)</h3>
+        <div class="para" data-pid="[0021]">To overcome prior art rejections under 35 U.S.C. 103, referring to FIG. 2, the harmonic spectrums of standard and claimed rotors are compared. Conventional engineering dictates modifying the pole geometry to produce a pure 1st fundamental harmonic, treating <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn><mo separator="true">,</mo><mn>5</mn><mo separator="true">,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">k=3, 5, 7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.8389em; vertical-align: -0.1944em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord">5</span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord">7</span></span></span></span></span> as parasitic losses.</div>
+        
+        <div class="para" data-pid="[0022]">The claimed Fractal Pole entirely subverts this. The fractal boundary intentionally sacrifices the purity of the 1st fundamental to exponentially amplify the <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">k=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">5</span></span></span></span></span> and <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">k=7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">7</span></span></span></span></span> spatial harmonics. A conventional stator paired with this rotor would suffer severe torque ripple and fail. However, the claimed system utilizes a stator specifically wound with a winding factor optimized for <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">k=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">5</span></span></span></span></span> or <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">k=7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">7</span></span></span></span></span>. Thus, the machine extracts direct, smooth torque from the artificially multiplied spatial frequencies, achieving a mechanically impossible equivalent pole count within a constrained physical radius.</div>
+
+        <h3>III. Physical Embodiment and Method of Enablement</h3>
+        <div class="para" data-pid="[0023]">To satisfy 35 U.S.C. 112, the physical manufacture of delicate sub-millimeter fractal branches on a high-speed rotor must be addressed, as standard sintered magnets would shatter under centrifugal force.</div>
+
+        <div class="para" data-pid="[0024]">Referring to FIG. 3, the method relies on multi-material Additive Manufacturing (such as dual-nozzle Laser Engineered Net Shaping or Powder Bed Fusion). The high-coercivity permanent magnet material (e.g., NdFeB) is deposited to form the main trunks and subsequent fractal branches 100. Simultaneously, the interstitial voids between the branches are continuously back-filled with a highly rigid, non-magnetic structural matrix 102 (e.g., Titanium alloy or high-tensile composite polymer).</div>
+
+        <div class="para" data-pid="[0025]">Upon completion of the print, the rotor represents a solid, flush aerodynamic cylinder. The delicate fractal magnetic boundaries are entirely encased and supported by the non-magnetic matrix, allowing the rotor to withstand extreme RPMs safely while projecting the hyper-complex fractal magnetic field into the air gap.</div>
+
+        <h3>IV. Simulated Operational Results</h3>
+        <div class="para" data-pid="[0026]">Referring to FIG. 4, the volumetric limits of motor design are plotted. In a standard machine, attempting to increase torque by adding poles to a small diameter quickly reaches an asymptote; the poles get too close together, flux leakage dominates, and torque drops. The claimed Fractal Architecture bypasses this physical limit. Because the "poles" are defined mathematically by fractal spatial frequencies rather than discrete bulk magnet blocks, flux leakage is managed topographically, allowing continuous torque scaling independent of the physical diametrical constraints.</div>
+
+        <!-- CLAIMS SECTION -->
+        <div class="claims-section">
+            <h2>Claims</h2>
+            <div class="para"><strong>What is claimed is:</strong></div>
+            
+            <div class="claim">An electro-mechanical machine rotor comprising:<br>
+            a cylindrical rotor body configured to rotate within a stator air gap;<br>
+            a plurality of magnetic pole shoes disposed on the cylindrical rotor body;<br>
+            wherein an air-gap facing boundary of each of the plurality of magnetic pole shoes defines a self-similar fractal branching geometry; and<br>
+            wherein the self-similar fractal branching geometry is characterized by a non-integer fractal dimension greater than 1.0 and less than 2.0, thereby exponentially multiplying an effective perimeter length of the magnetic pole shoe facing the air gap.</div>
+
+            <div class="claim claim-dependent">The rotor of claim 1, wherein the self-similar fractal branching geometry comprises primary high-coercivity magnetic trunks extending radially, branching into a plurality of secondary and tertiary high-coercivity magnetic branches approaching the air-gap facing boundary.</div>
+
+            <div class="claim claim-dependent">The rotor of claim 2, wherein interstitial voids defined between the primary, secondary, and tertiary high-coercivity magnetic branches are completely filled with a non-magnetic structural matrix, thereby forming a substantially continuous and flush circumferential outer surface capable of withstanding centrifugal forces.</div>
+
+            <div class="claim claim-dependent">The rotor of claim 1, wherein the self-similar fractal branching geometry intentionally induces a spatial magnetic field distribution in the air gap wherein an amplitude of a high-order spatial harmonic, where harmonic integer <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">k \ge 5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8304em; vertical-align: -0.136em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">5</span></span></span></span></span>, is artificially amplified relative to a fundamental <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">1</span></span></span></span></span> spatial harmonic.</div>
+
+            <div class="claim">An electric machine system comprising:<br>
+            a permanent magnet rotor comprising a plurality of fractal-patterned magnetic pole shoes configured to project a spatially complex magnetic field comprising a dominant high-order spatial harmonic, wherein <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">k \ge 5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8304em; vertical-align: -0.136em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">5</span></span></span></span></span>, into an air gap;<br>
+            a stator disposed concentrically adjacent to the permanent magnet rotor; and<br>
+            a plurality of electromagnetic windings disposed within the stator;<br>
+            wherein the plurality of electromagnetic windings exhibit a fundamental winding factor intentionally mismatched to a fundamental spatial frequency of the permanent magnet rotor, but perfectly synchronized to couple constructively with the dominant high-order spatial harmonic <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">k \ge 5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8304em; vertical-align: -0.136em;"></span><span class="mord mathnormal" style="margin-right: 0.0315em;">k</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6444em;"></span><span class="mord">5</span></span></span></span></span>, thereby extracting electromechanical torque from the artificially multiplied spatial frequencies of the fractal-patterned magnetic pole shoes.</div>
+
+            <div class="claim">A method of manufacturing a fractal-patterned magnetic rotor for extracting high-order spatial harmonic torque, the method comprising the steps of:<br>
+            (a) defining a mathematical spatial map for a magnetic pole shoe comprising a recursive fractal branching boundary having a non-integer fractal dimension between 1.0 and 2.0;<br>
+            (b) depositing a high-coercivity permanent magnet material via an additive manufacturing process to form a primary radial magnetic trunk according to the mathematical spatial map;<br>
+            (c) continuing the additive manufacturing process to deposit successive recursive iterations of high-coercivity permanent magnet branches extending from the primary radial magnetic trunk;<br>
+            (d) depositing a structurally rigid, non-magnetic matrix material into interstitial voids defined between the successive recursive iterations of high-coercivity permanent magnet branches; and<br>
+            (e) repeating steps (b) through (d) to yield a solid cylindrical rotor enclosing a physically embedded fractal magnetic landscape.</div>
+
+            <div class="claim claim-dependent">The method of claim 6, wherein the additive manufacturing process comprises a multi-material Laser Engineered Net Shaping (LENS) or dual-nozzle powder bed fusion apparatus capable of concurrently resolving high-coercivity magnetic alloys and non-magnetic support matrices at sub-millimeter resolutions.</div>
+
+        </div>
+    </article>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Initialize KaTeX Math Rendering
+            renderMathInElement(document.body, {
+                delimiters:[
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ],
+                throwOnError: false
+            });
+
+            // 2. Initialize Mermaid manually to guarantee rendering
+            mermaid.initialize({ startOnLoad: true, theme: 'default' });
+
+            // 3. Global Chart config for patent style (grayscale/black)
+            Chart.defaults.color = '#000';
+            Chart.defaults.font.family = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+
+            // FIG 2: Spatial Harmonic Amplitude Spectrum (Radar Chart)
+            const ctx2 = document.getElementById('fig2Chart').getContext('2d');
+            
+            new Chart(ctx2, {
+                type: 'radar',
+                data: {
+                    labels:['Fund. (1st)', '3rd Harm.', '5th Harm.', '7th Harm.', '9th Harm.', '11th Harm.'],
+                    datasets:[
+                        {
+                            label: 'Prior Art: Shaped Surface Pole (Harmonic Suppression)',
+                            data:[100, 5, 2, 1, 0, 0],
+                            borderColor: '#888',
+                            backgroundColor: 'rgba(0,0,0,0.05)',
+                            borderWidth: 2,
+                            pointRadius: 3
+                        },
+                        {
+                            label: 'Claimed Fractal Boundary (Targeting k=5 and k=7)',
+                            data:[70, 15, 85, 65, 20, 5],
+                            borderColor: '#000',
+                            backgroundColor: 'rgba(0,0,0,0.2)',
+                            borderWidth: 3,
+                            pointRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: true, text: 'Spatial Harmonic Amplitude Injection Spectrum' }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { display: true },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    }
+                }
+            });
+
+            // FIG 4: Torque Limit vs Rotor Diameter Asymptote
+            const ctx4 = document.getElementById('fig4Chart').getContext('2d');
+            
+            // Rotor Diameter (mm)
+            const diameter =[20, 40, 60, 80, 100, 120, 140];
+            
+            // Standard SPM - Hits a flux leakage wall early due to narrow poles
+            const standardTorque = diameter.map(d => {
+                let t = d * 1.5;
+                if (d > 60) t = 90 + (d - 60) * 0.2; // Severe asymptote
+                return t;
+            });
+            
+            // Fractal Architecture - Bypasses limit via inner boundary scaling
+            const fractalTorque = diameter.map(d => d * 1.8 + Math.pow(d/30, 2)*5);
+
+            new Chart(ctx4, {
+                type: 'line', 
+                data: {
+                    labels: diameter,
+                    datasets:[
+                        {
+                            label: 'Prior Art Standard Pole (Flux Leakage Asymptote)',
+                            data: standardTorque,
+                            borderColor: '#888',
+                            borderWidth: 2,
+                            borderDash: [5,5],
+                            tension: 0.4,
+                            pointRadius: 0
+                        },
+                        {
+                            label: 'Claimed Fractal-Branched Pole Architecture',
+                            data: fractalTorque,
+                            borderColor: '#000',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: true, text: 'Torque Extraction Limits for Constrained Rotor Diameters' }
+                    },
+                    scales: {
+                        x: { title: { display: true, text: 'Rotor Outer Diameter (mm)' } },
+                        y: { 
+                            title: { display: true, text: 'Max Achievable Torque (Nm)' }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+
+<div class="mermaidTooltip" style="opacity: 0;"></div></body></html>
